@@ -65,4 +65,5 @@ const CATALOGO = [
   'listas/series/the-big-bang-theory.js',
   'listas/peliculas/kingsman-el-circulo-dorado.js',
   'listas/peliculas/creed-iii.js',
+  'listas/peliculas/el-planeta-de-los-simios.js',
 ];
