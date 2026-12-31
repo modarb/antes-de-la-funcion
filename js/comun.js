@@ -1,8 +1,6 @@
 // Funciones que usan todas las páginas
 const RAIZ = document.body.dataset.raiz || '';
 const CLAVE = 'antes-de-la-funcion';
-// Abierto con administrar.bat: se puede publicar y eliminar de verdad
-const LOCAL = location.hostname === '127.0.0.1';
 const NIVELES = { obligatorio:tr('obligatorio'), recomendado:tr('recomendado'), opcional:tr('opcional') };
 const RAMAS = { principal:tr('principal'), precuela:tr('precuela'), spinoff:tr('spinoff'), secuela:tr('secuela'), conectada:tr('conectada'), adaptacion:tr('adaptacion') };
 const CATEGORIAS = { peliculas:tr('peliculas'), series:tr('series'), anime:tr('anime') };
@@ -43,7 +41,7 @@ function limpiar(d) {
     tema: Object.hasOwn(AVATARES, d.tema) ? d.tema : 'cine',
     etiquetas: (Array.isArray(d.etiquetas) ? d.etiquetas : []).map(e => simple(e).replace(/\s+/g, '')).filter(Boolean).slice(0, 8),
     items: d.items.filter(i => i && i.titulo).slice(0, 60).map(i => ({
-      titulo:String(i.titulo), anio:Number(i.anio) || '', tipo:String(i.tipo || ''),
+      titulo:String(i.titulo), anio:Number(i.anio) || '', tipo:['Película','Serie'].includes(i.tipo) ? i.tipo : '',
       nivel:Object.hasOwn(NIVELES, i.nivel) ? i.nivel : 'recomendado', porque:String(i.porque || ''),
       estado:['proxima','emision','sigue','terminada'].includes(i.estado) ? i.estado : '',
       rama:['precuela','spinoff','secuela','conectada','adaptacion'].includes(i.rama) ? i.rama : 'principal'
@@ -161,23 +159,60 @@ async function copiar(texto, mensaje, destino) {
 const copiarEnlace = (l, destino) => copiar(new URL(rutaDe(l), location.href).href,
   tr(location.protocol === 'file:' ? 'copiadoLocal' : 'copiado'), destino);
 
-const esAdmin = () => LOCAL || estado.admin === HUELLA_SECRETA;
-async function pedirAlAdministrador(accion, datos) {
-  const r = await fetch('/api/' + accion, { method:'POST', headers:{ 'X-Admin':'1' }, body:JSON.stringify(datos) });
-  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.status);
+// Publicar y eliminar: la página guarda los cambios directamente en GitHub
+const REPOSITORIO = 'modarb/antes-de-la-funcion';
+// La llave vive solo en este navegador; nunca va en los archivos del sitio
+const LLAVE = 'llave-github';
+const llave = () => localStorage.getItem(LLAVE) || '';
+const esAdmin = () => Boolean(llave()) || estado.admin === HUELLA_SECRETA;
+
+async function github(ruta, datos, method = datos ? 'POST' : 'GET') {
+  const r = await fetch(`https://api.github.com/repos/${REPOSITORIO}/${ruta}`, {
+    method, cache:'no-store', body:datos && JSON.stringify(datos),
+    headers:{ Authorization:'Bearer ' + llave(), Accept:'application/vnd.github+json' }
+  });
+  if (!r.ok) throw new Error(r.status === 401 ? 'La llave no es válida o ya venció.'
+    : r.status === 403 || r.status === 404 ? 'La llave no tiene permiso para cambiar el sitio.'
+    : r.status === 422 ? 'El sitio cambió mientras guardabas. Inténtalo otra vez.' : 'GitHub respondió ' + r.status);
+  return r.json();
 }
-// Elimina una lista publicada (solo en local) o una guardada en este navegador
+// Un solo cambio con todos los archivos. "cambiar" recibe el catálogo actual y devuelve [ruta, contenido]
+async function guardarEnGitHub(message, cambiar) {
+  const base = (await github('git/ref/heads/main')).object.sha;
+  const { tree } = await github('git/commits/' + base);
+  const { content } = await github('contents/listas/catalogo.js?ref=' + base);
+  const catalogo = new TextDecoder().decode(Uint8Array.from(atob(content.replace(/\s/g, '')), c => c.charCodeAt(0)));
+  const arbol = await github('git/trees', { base_tree:tree.sha, tree:cambiar(catalogo).map(([path, texto]) =>
+    ({ path, mode:'100644', type:'blob', ...(texto === null ? { sha:null } : { content:texto }) })) });
+  const nuevo = await github('git/commits', { message, tree:arbol.sha, parents:[base] });
+  await github('git/refs/heads/main', { sha:nuevo.sha }, 'PATCH');
+}
+const publicarLista = l => guardarEnGitHub(`Publicar ${l.titulo}`, catalogo => {
+  const ruta = `listas/${l.categoria}/${l.id}.js`;
+  const cambios = [[ruta, `registrar(${JSON.stringify(l, null, 2)});\n`]];
+  if (!catalogo.includes(`'${ruta}'`)) cambios.push(['listas/catalogo.js', catalogo.replace('];', `  '${ruta}',\n];`)]);
+  return cambios;
+});
+// El archivo borrado se puede recuperar desde el historial de GitHub
+const borrarLista = l => guardarEnGitHub(`Eliminar ${l.titulo}`, catalogo => {
+  const linea = catalogo.match(new RegExp(`[ \\t]*'(listas/(?:peliculas|series|anime)/${l.id}\\.js)',\\r?\\n`));
+  if (!linea) throw new Error('No encontré esa lista.');
+  return [[linea[1], null], ['listas/catalogo.js', catalogo.replace(linea[0], '')]];
+});
+
+// Elimina una lista publicada o una guardada en este navegador
 async function eliminarLista(l) {
   if (!confirm(tr('confirmaEliminar', { titulo:l.titulo }))) return false;
   if (publicadas.some(p => p.id === l.id)) {
-    try { await pedirAlAdministrador('borrar', { id:l.id }); } catch (e) { alert(e.message); return false; }
+    try { await borrarLista(l); } catch (e) { alert(e.message); return false; }
     publicadas.splice(publicadas.findIndex(p => p.id === l.id), 1);
+    alert('Eliminada. En unos minutos desaparece para todos.');
   }
   estado.propias = estado.propias.filter(x => x.id !== l.id);
   guardar();
   return true;
 }
-const puedeEliminar = l => esAdmin() && (LOCAL || !publicadas.some(p => p.id === l.id));
+const puedeEliminar = l => esAdmin() && (Boolean(llave()) || !publicadas.some(p => p.id === l.id));
 
 // Botón para volver arriba
 const arriba = document.createElement('button');

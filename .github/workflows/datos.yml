@@ -1,0 +1,41 @@
+name: Datos de las listas
+# Busca imagen, duración y capítulos de las listas nuevas. Cada lunes actualiza todo.
+on:
+  push:
+    branches: [main]
+    paths: ['listas/peliculas/**', 'listas/series/**', 'listas/anime/**']
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: datos
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Consultar TMDB
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+          MODO: ${{ github.event_name == 'push' && '--nuevos' || '' }}
+        run: |
+          python3 herramientas/duraciones.py $MODO
+          python3 herramientas/imagenes.py $MODO
+      - name: Guardar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add listas
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualizar datos de las listas"
+          git pull --rebase
+          git push
+          # Lo que sube este proceso no reconstruye el sitio solo: hay que pedirlo
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

@@ -31,6 +31,19 @@
     <div class="fila"><button class="principal" id="publicar" hidden>Publicar</button><a class="boton" id="ver">Ver lista</a><button id="enlace">Copiar enlace</button><button id="descargar">Descargar archivo</button></div>
     <p id="instrucciones"></p>
   </section>
+  <section>
+    <h2>Este aparato</h2>
+    <div id="sinLlave">
+      <label for="llave">Pega tu llave de GitHub para publicar y eliminar</label>
+      <div class="fila"><input type="password" id="llave" autocomplete="off"><button class="principal" id="conectar">Conectar</button></div>
+      <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crear una llave</a>. Elige solo el repositorio antes-de-la-funcion y el permiso Contents: Read and write. No la compartas.</p>
+      <p id="avisoLlave" role="status"></p>
+    </div>
+    <div id="conLlave" hidden>
+      <p>Conectado: puedes publicar y eliminar.</p>
+      <div class="fila"><button id="salir">Salir de este aparato</button></div>
+    </div>
+  </section>
 </main>
 <script src="../js/config.js"></script>
 <script src="../js/idiomas.js"></script>

@@ -1,6 +1,6 @@
 """Anota en listas/duraciones.js la duración, calificación y nombre en otros idiomas de cada título.
 Uso, desde la carpeta del proyecto:  python herramientas/duraciones.py"""
-import datetime, functools, glob, json, pathlib, re, urllib.parse, urllib.request
+import os, datetime, functools, glob, json, pathlib, re, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 import sys
@@ -8,7 +8,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from paises import cines, plataformas
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-CLAVE = (RAIZ / 'tmdb.txt').read_text().strip()
+# En GitHub la clave llega como secreto; en tu PC se lee de tmdb.txt
+CLAVE = os.environ.get('TMDB_KEY') or (RAIZ / 'tmdb.txt').read_text().strip()
 
 # Cuando el nombre no sirve para buscar: nombre -> (texto, año)
 AJUSTES = {

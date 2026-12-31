@@ -1,14 +1,15 @@
 """Busca en TMDB la imagen de cada lista y la anota en listas/imagenes.js.
 Uso, desde la carpeta del proyecto:  python herramientas/imagenes.py
 La clave se lee de tmdb.txt, que no se sube a GitHub."""
-import glob, json, pathlib, sys, urllib.parse, urllib.request
+import os, glob, json, pathlib, sys, urllib.parse, urllib.request
 
 import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from paises import cines, plataformas
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-CLAVE = (RAIZ / 'tmdb.txt').read_text().strip()
+# En GitHub la clave llega como secreto; en tu PC se lee de tmdb.txt
+CLAVE = os.environ.get('TMDB_KEY') or (RAIZ / 'tmdb.txt').read_text().strip()
 
 # Cuando el nombre de la lista no sirve para buscar: (tipo, texto, año)
 AJUSTES = {

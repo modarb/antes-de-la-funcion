@@ -27,7 +27,7 @@ function mensajeAvance(emoji, pct, tiempos) {
     '',
     `🎬 ${tr(estado.final[lista.id] ? 'finalSi' : 'finalNo', { titulo:listaDe(lista) })}`,
     // Un enlace a tu propia PC no le sirve a nadie
-    ...(location.protocol === 'file:' || LOCAL ? [] : ['', new URL(rutaDe(lista), location.href).href])
+    ...(location.protocol === 'file:' ? [] : ['', new URL(rutaDe(lista), location.href).href])
   ].join('\n').replace(/\n{3,}/g, '\n\n');
 }
 

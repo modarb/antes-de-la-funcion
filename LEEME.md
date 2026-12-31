@@ -9,20 +9,17 @@
 | `css/`, `js/` | Estilos y lógica |
 
 ## Publicar o eliminar listas
-Haz doble clic en `administrar.bat`. Se abre el sitio con los botones **Crear lista**, **Publicar** y **Eliminar**.
-Las listas eliminadas quedan en `papelera/`. Cierra la ventana negra al terminar.
+En el sitio publicado, entra una vez en `index.html#tu-palabra`, abre **Crear lista** y conecta el aparato con tu llave de GitHub.
+Desde ahí, **Publicar** y **Eliminar** cambian el sitio para todos en unos minutos. Una lista eliminada se recupera desde el historial de GitHub.
+
+## Antes de editar archivos en tu PC
+Ejecuta `git pull`: el sitio puede tener cambios hechos desde otro aparato.
 
 ## Cambiar una imagen
 Guarda `imagenes/<categoria>/<id>.jpg` (o `.webp`). Reemplaza a la ilustración.
 
-## Imágenes de TMDB
-Pon tu clave en `tmdb.txt` y ejecuta `python herramientas/imagenes.py` cada vez que añadas listas.
-
-## Duraciones
-Ejecuta `python herramientas/duraciones.py` al añadir listas. Los avatares son Fluent Emoji de Microsoft (licencia MIT).
-
-## Cines y plataformas
-Salen de TMDB (plataformas: JustWatch). No se actualizan solos: haz doble clic en `actualizar.bat`.
+## Datos de TMDB
+`.github/workflows/datos.yml` busca imagen, duración y capítulos de cada lista nueva, y cada lunes actualiza cines, plataformas y calificaciones (plataformas: JustWatch). Usa el secreto `TMDB_KEY` del repositorio. Los avatares son Fluent Emoji de Microsoft (licencia MIT).
 
 ## Idiomas
 Los textos están en `js/idiomas.js`. Disponibles: español, inglés y japonés.

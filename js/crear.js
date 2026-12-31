@@ -23,11 +23,35 @@ $('crearLista').onclick = () => {
   $('resultado').hidden = false;
   $('creada').textContent = `Lista creada: ${nueva.titulo}`;
   $('ver').href = rutaDe(nueva);
-  $('publicar').hidden = !LOCAL;
-  $('publicar').disabled = false;
-  $('instrucciones').textContent = LOCAL ? 'Pulsa "Publicar" para guardarla con su imagen y sus datos.'
-    : 'Para publicarla: abre administrar.bat, en la carpeta del proyecto, y crea la lista desde ahí.';
+  pintarConexion();
 };
+function pintarConexion() {
+  const hay = Boolean(llave());
+  $('sinLlave').hidden = hay;
+  $('conLlave').hidden = !hay;
+  if (!nueva) return;
+  $('publicar').hidden = !hay;
+  $('publicar').disabled = false;
+  $('instrucciones').textContent = hay ? 'Pulsa "Publicar" para que la vean todos.' : 'Para publicarla, conecta este aparato más abajo.';
+}
+$('conectar').onclick = async () => {
+  const valor = $('llave').value.trim();
+  if (!valor) return $('llave').focus();
+  localStorage.setItem(LLAVE, valor);
+  $('avisoLlave').textContent = 'Comprobando...';
+  try {
+    // Crear un dato suelto confirma que la llave puede escribir; no cambia el sitio
+    await github('git/blobs', { content:'prueba' });
+    $('llave').value = '';
+    $('avisoLlave').textContent = '';
+    pintarConexion();
+  } catch (e) {
+    localStorage.removeItem(LLAVE);
+    $('avisoLlave').textContent = e.message;
+  }
+};
+$('salir').onclick = () => { localStorage.removeItem(LLAVE); pintarConexion(); };
+pintarConexion();
 $('enlace').onclick = () => copiarEnlace(nueva, 'aviso');
 $('descargar').onclick = () => {
   const a = document.createElement('a');
@@ -38,14 +62,11 @@ $('descargar').onclick = () => {
 
 $('publicar').onclick = async () => {
   $('publicar').disabled = true;
-  $('instrucciones').textContent = 'Publicando. Puede tardar un minuto...';
+  $('instrucciones').textContent = 'Publicando...';
   try {
-    await pedirAlAdministrador('publicar', nueva);
-    estado.propias = estado.propias.filter(l => l.id !== nueva.id);
-    guardar();
-    $('ver').href = '../paginas/lista.html#id=' + nueva.id;
+    await publicarLista(nueva);
     $('publicar').hidden = true;
-    $('instrucciones').textContent = 'Publicada en tu PC. Para que la vean todos falta subir el sitio a internet.';
+    $('instrucciones').textContent = 'Publicada. En unos minutos la ven todos, con su imagen y sus datos.';
   } catch (e) {
     $('publicar').disabled = false;
     $('instrucciones').textContent = 'No se pudo publicar: ' + e.message;
