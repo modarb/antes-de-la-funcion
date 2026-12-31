@@ -47,7 +47,7 @@ $('galeria').onclick = e => {
 
 async function revisarSecreto() {
   if (location.hash.length > 1) {
-    const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(location.hash.slice(1)));
+    const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(decodeURIComponent(location.hash.slice(1))));
     const huella = Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
     // Se recuerda la huella: si cambias la palabra, el acceso anterior deja de valer.
     // Una palabra equivocada cierra el acceso.
