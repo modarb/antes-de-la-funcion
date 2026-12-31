@@ -6,9 +6,9 @@ cargarCatalogo();
 $('copiarPregunta').onclick = () => {
   const t = $('titulo').value.trim().replace(/"/g, "'");
   if (!t) { $('aviso').textContent = 'Escribe primero el título.'; return $('titulo').focus(); }
-  copiar(`Quiero ver "${t}". Busca en internet qué películas o series debo ver antes para entenderlo (precuelas, entregas anteriores, spin-offs). No inventes títulos. Responde solo con un JSON así:
-{"titulo":"${t}","categoria":"peliculas | series | anime","tema":"cine | aventura | heroes | espacio | terror | vaqueros","etiquetas":["infantil, adolescentes o adultos según el público","3 palabras clave"],"items":[{"titulo":"","anio":2000,"tipo":"Película o Serie","nivel":"obligatorio | recomendado | opcional","rama":"principal | precuela | spinoff | secuela | conectada | adaptacion","porque":"una frase corta sin spoilers","estado":"proxima | emision | sigue | terminada"}]}
-Pon cada temporada como un item aparte, con el título "Nombre, temporada N". Ordena los items en el orden en que conviene verlos. Si no hace falta ver nada, deja "items" vacío.`,
+  copiar(`Quiero ver "${t}". Busca en internet toda su franquicia: entregas anteriores y posteriores, precuelas, spin-offs, series y versiones nuevas. Indica cuáles hace falta ver antes para entenderlo y cuáles no. No inventes títulos. Responde solo con un JSON así:
+{"titulo":"${t}","categoria":"peliculas | series | anime","tema":"cine | aventura | heroes | espacio | terror | vaqueros","etiquetas":["infantil, adolescentes o adultos según el público","3 palabras clave"],"items":[{"titulo":"","anio":2000,"tipo":"Película o Serie","nivel":"obligatorio | recomendado | opcional | extra","rama":"principal | precuela | spinoff | secuela | conectada | adaptacion","porque":"una frase corta sin spoilers","estado":"proxima | emision | sigue | terminada"}]}
+Pon cada temporada como un item aparte, con el título "Nombre, temporada N". Ordena los items en el orden en que conviene verlos. Incluye también "${t}" como item. En "nivel": "obligatorio", "recomendado" u "opcional" son para lo que ayuda a entenderlo, y "extra" para el resto de la franquicia, que no hace falta ver antes. Si no hay ninguna franquicia, incluye solo "${t}".`,
     'Pregunta copiada. Pégala en tu IA.', 'aviso');
 };
 
@@ -22,7 +22,8 @@ $('crearLista').onclick = () => {
   $('aviso').textContent = '';
   $('resultado').hidden = false;
   $('creada').textContent = `Lista creada: ${nueva.titulo}`;
-  $('ver').href = rutaDe(nueva);
+  // El enlace lleva la lista dentro: así se ve la nueva aunque haya una publicada con el mismo nombre
+  $('ver').href = '../paginas/lista.html#l=' + codificar(nueva);
   pintarConexion();
 };
 function pintarConexion() {

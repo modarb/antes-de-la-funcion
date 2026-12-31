@@ -19,7 +19,7 @@ function pintar() {
         <h2>${escapar(listaDe(l))}</h2>
         ${originalDe(l)}
         ${notaDe(l) ? `<p class="estrella">★ ${notaDe(l).valor} <small>${notaDe(l).etiqueta} TMDB</small></p>` : ''}
-        <p>${CATEGORIAS[l.categoria]}. ${tr('llevas', { v:vistos, m:meta.length })} ${total ? tr('quedan', { t:tiempo(total - hecho) }) : ''}</p>
+        <p>${CATEGORIAS[l.categoria]}. ${meta.length ? tr('llevas', { v:vistos, m:meta.length }) : tr('nada')} ${total ? tr('quedan', { t:tiempo(total - hecho) }) : ''}</p>
         ${marcasDe(fichaDe(l))}
         <div class="conPct"><div class="medidor"><i style="width:${pct}%"></i></div><b>${pct}%</b></div>
         <div class="chips etiquetas">${l.etiquetas.map(e => `<button data-etiqueta="${escapar(e)}">#${escapar(etiquetaDe(e))}</button>`).join('')}</div>

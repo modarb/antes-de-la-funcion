@@ -17,7 +17,7 @@ function detalleDe(items) {
 
 function mensajeAvance(emoji, pct, tiempos) {
   const llenos = Math.floor(pct / 10);
-  const bloques = ['', `*${tr('porOrden')}*`, ...detalleDe(enOrden(lista)).map((linea, k) => `${k + 1}. ${linea.replace(/^• /, '')}`)];
+  const bloques = ['', `*${tr('porOrden')}*`, ...detalleDe(paraCompartir(lista)).map((linea, k) => `${k + 1}. ${linea.replace(/^• /, '')}`)];
   return [
     `🎟️ ${tr('compartir', { nick:`${estado.nick || tr('alguien')} ${emoji}`, titulo:`*${listaDe(lista)}*` })}`,
     `${'🟩'.repeat(llenos)}${'⬜'.repeat(10 - llenos)} ${pct}%`,
@@ -111,16 +111,20 @@ function filaDe(i, n, puesto) {
 const abiertos = new Set();
 let vista = 'orden';
 function pintarChecklist() {
-  const orden = enOrden(lista);
-  const fila = i => filaDe(i, lista.items.indexOf(i), orden.indexOf(i) + 1);
-  if (vista === 'orden') {
-    $('checklist').innerHTML = `<ul class="lista">${orden.map(fila).join('')}</ul>`;
-  } else {
-    $('checklist').innerHTML = Object.entries(RAMAS).map(([rama, nombre]) => {
-      const filas = orden.filter(i => i.rama === rama).map(fila);
-      return filas.length ? `<section class="rama" data-rama="${rama}"><h3>${nombre} <small>(${filas.length})</small></h3><ul class="lista">${filas.join('')}</ul></section>` : '';
+  const todo = enOrden(lista);
+  const necesarios = todo.filter(i => i.nivel !== 'extra'), extras = todo.filter(i => i.nivel === 'extra');
+  const filasDe = items => items.map((i, k) => filaDe(i, lista.items.indexOf(i), k + 1));
+  const bloque = (rama, nombre, filas) => `<section class="rama" data-rama="${rama}"><h3>${nombre} <small>(${filas.length})</small></h3><ul class="lista">${filas.join('')}</ul></section>`;
+  let html;
+  if (vista === 'orden') html = necesarios.length ? `<ul class="lista">${filasDe(necesarios).join('')}</ul>` : '';
+  else {
+    const filas = filasDe(necesarios);
+    html = Object.entries(RAMAS).map(([rama, nombre]) => {
+      const grupo = filas.filter((_, k) => necesarios[k].rama === rama);
+      return grupo.length ? bloque(rama, nombre, grupo) : '';
     }).join('');
   }
+  $('checklist').innerHTML = html + (extras.length ? bloque('extra', tr('resto'), filasDe(extras)) : '');
   $('vistas').innerHTML = ['orden', 'bloques'].map(v => `<button data-vista="${v}" aria-pressed="${v === vista}">${tr(v === 'orden' ? 'porOrden' : 'porBloques')}</button>`).join('');
 }
 

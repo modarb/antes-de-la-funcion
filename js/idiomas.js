@@ -47,6 +47,8 @@ const TEXTOS = {
   obligatorio: ['Obligatorio', 'Must watch', '必須'],
   recomendado: ['Recomendado', 'Recommended', 'おすすめ'],
   opcional: ['Opcional', 'Optional', '任意'],
+  extra: ['No hace falta', 'Not needed', '予習不要'],
+  resto: ['Resto de la franquicia (no hace falta para entenderla)', 'Rest of the franchise (not needed to follow it)', 'シリーズの他の作品（予習は不要）'],
   principal: ['Historia principal', 'Main story', '本編'],
   precuela: ['Precuelas', 'Prequels', '前日譚'],
   spinoff: ['Spin-offs', 'Spin-offs', 'スピンオフ'],

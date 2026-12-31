@@ -14,7 +14,7 @@ function cargarImagen(url) {
 // Una fila por película; las temporadas de una serie se suman en una sola
 function filasDeImagen() {
   const filas = new Map();
-  for (const i of enOrden(lista)) {
+  for (const i of paraCompartir(lista)) {
     const nombre = nombreDe(i).replace(/(?:, (?:temporada|parte)| Season| Part| シーズン| パート) ?\d+$/, '');
     const d = duracionDe(i), peso = d.min || 1;
     const parte = d.caps ? capsVistos(lista, i) / d.caps : estado.vistos[claveDe(lista, i)] ? 1 : 0;

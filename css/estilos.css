@@ -189,3 +189,4 @@ details summary .pct { min-width:3.2em; text-align:right; color:var(--acento); }
 .arbol .nombre { flex:1; }
 .arbol input:checked ~ .nombre { text-decoration:line-through; opacity:.65; }
 .arbol { scrollbar-width:thin; scrollbar-color:var(--acento) transparent; }
+.rama[data-rama=extra] { border-left-color:#94a3b8; border-left-style:dashed; }

@@ -1,7 +1,7 @@
 // Funciones que usan todas las páginas
 const RAIZ = document.body.dataset.raiz || '';
 const CLAVE = 'antes-de-la-funcion';
-const NIVELES = { obligatorio:tr('obligatorio'), recomendado:tr('recomendado'), opcional:tr('opcional') };
+const NIVELES = { obligatorio:tr('obligatorio'), recomendado:tr('recomendado'), opcional:tr('opcional'), extra:tr('extra') };
 const RAMAS = { principal:tr('principal'), precuela:tr('precuela'), spinoff:tr('spinoff'), secuela:tr('secuela'), conectada:tr('conectada'), adaptacion:tr('adaptacion') };
 const CATEGORIAS = { peliculas:tr('peliculas'), series:tr('series'), anime:tr('anime') };
 const AVATARES = {
@@ -88,6 +88,8 @@ const originalDe = l => FRANQUICIAS.includes(l.id) ? '' : debajo(typeof ORIGINAL
 // Orden recomendado: el de estreno, que es como se fue contando la historia.
 // Sin fecha se usa el año.
 const fechaDe = i => duracionDe(i).f || `${i.anio || 9999}-12-31`;
+// Lo necesario, más lo que ya se vio del resto de la franquicia: es lo que se comparte
+const paraCompartir = l => enOrden(l).filter(i => i.nivel !== 'extra' || estado.vistos[claveDe(l, i)]);
 const enOrden = l => [...l.items].sort((a, b) => fechaDe(a).localeCompare(fechaDe(b)));
 
 // En cines, próximo estreno o plataformas, según el país elegido
@@ -133,7 +135,8 @@ function marcar(l, i, visto) {
 }
 function resumen(l) {
   const base = l.items.filter(i => i.nivel === 'obligatorio');
-  const meta = base.length ? base : l.items;
+  // El resto de la franquicia no cuenta para el avance
+  const meta = base.length ? base : l.items.filter(i => i.nivel !== 'extra');
   let vistos = 0, total = 0, hecho = 0;
   for (const i of meta) {
     const d = duracionDe(i), completo = estado.vistos[claveDe(l, i)];
