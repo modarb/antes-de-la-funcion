@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear lista | Antes de la función</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="../imagenes/icono.ico">
+<link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body data-raiz="../">
+<main>
+  <div class="volver"><a class="logo" href="../index.html"><img src="../imagenes/logo-web.png" alt="Antes de la función"></a></div>
+  <a class="boton volver" href="../index.html">Volver a las listas</a>
+  <h1>Crear lista</h1>
+  <ol class="pasos">
+    <li>
+      <label for="titulo">¿Qué quiere ver?</label>
+      <div class="fila"><input type="text" id="titulo" placeholder="Ej. Jumanji 3"><button class="principal" id="copiarPregunta">Copiar pregunta</button></div>
+    </li>
+    <li>Pega la pregunta en tu IA.</li>
+    <li>
+      <label for="respuesta">Pega aquí la respuesta completa</label>
+      <div class="fila"><textarea id="respuesta"></textarea></div>
+      <div class="fila"><button class="principal" id="crearLista">Crear checklist</button></div>
+    </li>
+  </ol>
+  <p id="aviso" role="status"></p>
+  <section id="resultado" hidden>
+    <h2 id="creada"></h2>
+    <div class="fila"><button class="principal" id="publicar" hidden>Publicar</button><a class="boton" id="ver">Ver lista</a><button id="enlace">Copiar enlace</button><button id="descargar">Descargar archivo</button></div>
+    <p id="instrucciones"></p>
+  </section>
+</main>
+<script src="../js/config.js"></script>
+<script src="../js/idiomas.js"></script>
+<script src="../listas/imagenes.js"></script>
+<script src="../listas/duraciones.js"></script>
+<script src="../js/comun.js"></script>
+<script src="../listas/catalogo.js"></script>
+<script src="../js/crear.js"></script>
+</body>
+</html>

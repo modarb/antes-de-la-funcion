@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes de la función</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="../imagenes/icono.ico">
+<link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body data-raiz="../">
+<main>
+  <div class="barra-superior volver"><a class="logo" href="../index.html"><img src="../imagenes/logo-web.png" alt="Antes de la función"></a><span class="fila"><select id="pais"></select><select id="idioma" aria-label="Idioma / Language / 言語"></select></span></div>
+  <a class="boton volver" data-t="volver" href="../index.html">Volver a las listas</a>
+  <p id="error" role="alert"></p>
+  <div id="vista" hidden>
+    <div class="cartel" id="cartel"></div>
+    <section class="boleto" aria-label="Tu avance" style="margin-top:0">
+      <div>
+        <h2 id="nombreLista"></h2>
+        <div id="original"></div>
+        <div id="ficha"></div>
+        <p id="calificacion" class="estrella"></p>
+        <p id="detalle"></p>
+        <p id="tiempos"></p>
+        <div class="conPct"><div class="avance"><i id="relleno"></i></div><b id="pctBarra"></b></div>
+        <div class="conteo" id="conteo"></div>
+      </div>
+      <div class="talon">
+        <div id="avatarGrande" style="font-size:2.4rem"></div>
+        <div class="porcentaje" id="porcentaje"></div>
+        <strong id="quien"></strong>
+      </div>
+    </section>
+    <section>
+      <h2 data-t="perfil">Tu nickname y avatar</h2>
+      <div class="fila"><input type="text" id="nick" maxlength="24" data-t-campo="ejemploNick"></div>
+      <div class="avatares" id="avatares"></div>
+      <div class="fila">
+        <button class="principal" id="verTarjeta" data-t="verImagen">Ver mi tarjeta</button>
+        <a class="boton" id="whatsapp" target="_blank" rel="noopener" data-t="enviar">Enviar avance por WhatsApp</a>
+        <button id="eliminar" data-t="eliminar" hidden>Eliminar</button>
+        <button id="copiarEnlace" data-t="copiarLista">Copiar enlace de la lista</button>
+      </div>
+      <p id="aviso" role="status"></p>
+    </section>
+    <section>
+      <h2 data-t="checklist">Checklist</h2>
+      <p data-t="errores">La lista puede tener errores. Si ves uno, avísanos.</p>
+      <p data-t="avisoPais">Las plataformas dependen del país.</p>
+      <div class="chips" id="vistas"></div>
+      <div id="checklist"></div>
+      <label class="final"><input type="checkbox" id="final"><span>🎬 <strong id="finalTexto"></strong></span></label>
+      <div class="boleto pie">
+        <div>
+          <strong id="pieQuien"></strong>
+          <div class="conPct"><div class="avance"><i id="pieRelleno"></i></div><b id="piePct"></b></div>
+        </div>
+        <div class="talon"><div id="pieAvatar"></div></div>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <p>Imágenes de <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </footer>
+  <dialog id="tarjeta" aria-label="Tarjeta">
+    <img id="vistaPrevia" alt="">
+    <div class="fila">
+      <button class="principal" id="compartirImagen" data-t="compartirImagen">Compartir</button>
+      <button class="principal" id="copiarImagen" data-t="copiarImagen">Copiar imagen</button>
+      <button id="descargarImagen" data-t="descargarImagen">Descargar</button>
+      <button id="cerrarTarjeta" data-t="cerrar">Cerrar</button>
+    </div>
+    <p id="avisoImagen" role="status"></p>
+  </dialog>
+</main>
+<script src="../js/config.js"></script>
+<script src="../listas/capitulos.js"></script>
+<script src="../js/idiomas.js"></script>
+<script src="../listas/imagenes.js"></script>
+<script src="../listas/duraciones.js"></script>
+<script src="../js/comun.js"></script>
+<script src="../listas/catalogo.js"></script>
+<script src="../js/lista.js"></script>
+<script src="../js/imagen.js"></script>
+</body>
+</html>

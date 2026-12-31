@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes de la función</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="imagenes/icono.ico">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="portada">
+<main class="ancho">
+  <header class="barra-superior">
+    <div class="marca">
+      <a class="logo" href="index.html"><img src="imagenes/logo-web.png" alt="Antes de la función"></a>
+    <div>
+      <h1 data-t="marca">Antes de la función</h1>
+      <p data-t="lema">Mira qué tienes que ver antes de tu película, serie o anime.</p>
+    </div>
+    </div>
+    <div class="fila">
+      <select id="pais"></select>
+      <select id="idioma" aria-label="Idioma / Language / 言語"></select>
+      <button class="principal" id="abrirPedido" data-t="pide">Pide tu lista</button>
+      <a class="boton" id="crear" href="paginas/crear.html" data-t="crear" hidden>Crear lista</a>
+    </div>
+  </header>
+
+  <div class="buscador">
+    <input type="search" id="buscar" data-t-campo="buscar">
+    <div class="chips" id="categorias"></div>
+  </div>
+  <p id="cuenta" aria-live="polite"></p>
+  <p id="mensaje" role="status"></p>
+  <div class="galeria" id="galeria"></div>
+  <div class="vacio" id="vacio" hidden>
+    <h2 data-t="sinResultados">No hay ninguna lista con esa búsqueda</h2>
+    <p data-t="pidela">Pídela y te la preparamos.</p>
+  </div>
+
+  <dialog id="pedido" aria-labelledby="tituloPedido">
+    <h2 id="tituloPedido" data-t="pide">Pide tu lista</h2>
+    <p data-t="pedidoTexto">Dinos qué quieres ver y te enviamos el enlace con lo que necesitas ver antes.</p>
+    <form id="formPedido">
+      <div class="fila"><input type="text" id="pedidoTitulo" required maxlength="80" data-t-campo="queVer"></div>
+      <div class="fila"><input type="text" id="pedidoNombre" required maxlength="40" data-t-campo="tuNombre"></div>
+      <div class="fila"><input type="text" id="pedidoContacto" required maxlength="80" data-t-campo="contacto"></div>
+      <div class="fila">
+        <button class="principal" id="enviarPedido" data-t="enviarPedido">Enviar pedido</button>
+        <button type="button" id="cerrarPedido" data-t="cerrar">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+  <footer>
+    <p>Imágenes de <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </footer>
+</main>
+<script src="js/config.js"></script>
+<script src="js/idiomas.js"></script>
+<script src="listas/imagenes.js"></script>
+<script src="listas/duraciones.js"></script>
+<script src="js/comun.js"></script>
+<script src="listas/catalogo.js"></script>
+<script src="js/portada.js"></script>
+</body>
+</html>
