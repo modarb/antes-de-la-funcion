@@ -69,7 +69,8 @@ function registrar(d) { publicadas.push(limpiar(d)); }
 function cargarCatalogo() {
   return Promise.all(CATALOGO.map(ruta => new Promise(listo => {
     const s = document.createElement('script');
-    s.src = RAIZ + ruta; s.async = false; s.onload = s.onerror = listo;
+    // En internet, pide las listas de nuevo cada minuto para no mostrar una versión vieja
+    s.src = RAIZ + ruta + (location.protocol === 'file:' ? '' : '?v=' + Math.floor(Date.now() / 60000)); s.async = false; s.onload = s.onerror = listo;
     document.head.append(s);
   })));
 }

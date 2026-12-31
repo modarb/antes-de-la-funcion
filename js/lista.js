@@ -70,6 +70,7 @@ function pintarAvance() {
 // Sin datos de TMDB se usa lo que dijo la IA
 function marcaEstado(i, d) {
   const e = d.s || i.estado;
+  if (i.tipo !== 'Serie' && e !== 'proxima') return '';
   if (!e || (e === 'emision' && !d.al)) return e ? `<b data-estado="${e}">${tr('sigue')}</b>` : '';
   return `<b data-estado="${e}">${tr(e, { a:d.al, n:d.caps })}</b>`;
 }
