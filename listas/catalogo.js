@@ -64,5 +64,4 @@ const CATALOGO = [
   'listas/anime/evangelion.js',
   'listas/series/the-big-bang-theory.js',
   'listas/peliculas/kingsman-el-circulo-dorado.js',
-  'listas/peliculas/zz-prueba.js',
 ];
