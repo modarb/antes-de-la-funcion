@@ -210,6 +210,20 @@ cargarCatalogo().then(() => {
   $('editar').href = 'crear.html#editar=' + lista.id;
 });
 
+// Tocar un afiche o miniatura lo muestra en grande, sin marcar la casilla
+$('checklist').addEventListener('click', e => {
+  const img = e.target.closest('img.poster, img.mini');
+  if (!img) return;
+  e.preventDefault();
+  $('grande').className = img.className;
+  $('grande').src = img.src.replace(/\/w\d+\//, '/w780/');
+  $('visor').showModal();
+});
+// Se cierra con el botón, tocando fuera o con Esc
+$('cerrarVisor').onclick = () => $('visor').close();
+$('visor').onclick = e => { if (e.target === $('visor') || e.target === $('grande')) $('visor').close(); };
+$('visor').onclose = () => $('grande').removeAttribute('src');
+
 // El reporte llega a las respuestas del mismo formulario de los pedidos, marcado como ERROR
 $('reportar').onclick = () => $('reporte').showModal();
 $('cerrarReporte').onclick = () => $('reporte').close();

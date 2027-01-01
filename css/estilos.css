@@ -232,3 +232,11 @@ img.mini, .mini.sinFoto { width:112px; aspect-ratio:16/9; flex:none; object-fit:
   img.poster, .poster.sinFoto { width:56px; }
   img.mini, .mini.sinFoto { width:84px; }
 }
+
+/* Imagen en grande */
+img.poster, img.mini { cursor:zoom-in; }
+#visor { width:max-content; max-width:calc(100% - 24px); padding:12px; text-align:center; }
+#grande { display:block; max-width:100%; max-height:75vh; margin:0 auto; border-radius:10px; }
+#grande.mini { width:min(780px, calc(100vw - 56px)); aspect-ratio:16/9; object-fit:contain; }
+#grande.poster { width:min(500px, calc(100vw - 56px), 50vh); aspect-ratio:2/3; object-fit:contain; }
+#visor .fila { justify-content:center; }
