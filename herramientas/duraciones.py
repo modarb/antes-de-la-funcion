@@ -13,6 +13,7 @@ CLAVE = os.environ.get('TMDB_KEY') or (RAIZ / 'tmdb.txt').read_text().strip()
 
 # Cuando el nombre no sirve para buscar: nombre -> (texto, año)
 AJUSTES = {
+    'Terminator 3: La rebelión de las máquinas': ('Terminator 3: Rise of the Machines', 2003),
     'El caballero de los Siete Reinos': ('A Knight of the Seven Kingdoms', 2026),
     'El Hobbit: La batalla de los cinco ejércitos': ('The Hobbit: The Battle of the Five Armies', 2014),
     'John Wick: Capítulo 2': ('John Wick: Chapter 2', 2017),
