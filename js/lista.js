@@ -120,7 +120,7 @@ function filaDe(i, n, puesto) {
 const abiertos = new Set();
 let vista = 'orden';
 function pintarChecklist() {
-  const todo = enOrden(lista);
+  const todo = enOrden(lista).filter(i => !soloNecesario(lista) || i.nivel === 'obligatorio');
   const necesarios = todo.filter(i => i.nivel !== 'extra'), extras = todo.filter(i => i.nivel === 'extra');
   const filasDe = items => items.map((i, k) => filaDe(i, lista.items.indexOf(i), k + 1));
   const bloque = (rama, nombre, filas) => `<section class="rama" data-rama="${rama}"><h3>${nombre} <small>(${filas.length})</small></h3><ul class="lista">${filas.join('')}</ul></section>`;
@@ -134,6 +134,8 @@ function pintarChecklist() {
     }).join('');
   }
   $('checklist').innerHTML = html + (extras.length ? bloque('extra', tr('resto'), filasDe(extras)) : '');
+  $('alcance').hidden = !hayFiltro(lista);
+  $('alcance').innerHTML = [false, true].map(v => `<button data-necesario="${v ? 1 : ''}" aria-pressed="${v === soloNecesario(lista)}">${tr(v ? 'soloNecesario' : 'todaFranquicia')} (${lista.items.filter(i => !v || i.nivel === 'obligatorio').length})</button>`).join('');
   $('vistas').innerHTML = ['orden', 'bloques'].map(v => `<button data-vista="${v}" aria-pressed="${v === vista}">${tr(v === 'orden' ? 'porOrden' : 'porBloques')}</button>`).join('');
 }
 
@@ -223,6 +225,13 @@ $('checklist').addEventListener('click', e => {
 $('cerrarVisor').onclick = () => $('visor').close();
 $('visor').onclick = e => { if (e.target === $('visor') || e.target === $('grande')) $('visor').close(); };
 $('visor').onclose = () => $('grande').removeAttribute('src');
+
+$('alcance').onclick = e => {
+  const b = e.target.closest('[data-necesario]');
+  if (!b) return;
+  estado.necesario = Boolean(b.dataset.necesario);
+  guardar(); pintarChecklist();
+};
 
 // El reporte llega a las respuestas del mismo formulario de los pedidos, marcado como ERROR
 $('reportar').onclick = () => $('reporte').showModal();

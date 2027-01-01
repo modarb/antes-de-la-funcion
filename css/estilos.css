@@ -240,3 +240,7 @@ img.poster, img.mini { cursor:zoom-in; }
 #grande.mini { width:min(780px, calc(100vw - 56px)); aspect-ratio:16/9; object-fit:contain; }
 #grande.poster { width:min(500px, calc(100vw - 56px), 50vh); aspect-ratio:2/3; object-fit:contain; }
 #visor .fila { justify-content:center; }
+#alcance { margin-bottom:10px; }
+#alcance[hidden] { display:none; }
+#generosLista { display:flex; flex-wrap:wrap; gap:6px; }
+#generosLista b { padding:1px 10px; border-radius:30px; border:1px solid currentColor; font-size:.78rem; font-weight:400; }

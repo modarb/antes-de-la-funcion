@@ -104,6 +104,8 @@ const TEXTOS = {
   siguiente: ['Página siguiente', 'Next page', '次のページ'],
   generos: ['Todos los géneros', 'All genres', 'すべてのジャンル'],
   temas: ['Subgénero o tema', 'Subgenre or theme', 'サブジャンル・テーマ'],
+  todaFranquicia: ['Todo', 'Everything', 'すべて'],
+  soloNecesario: ['Solo lo necesario', 'Only the essentials', '必須のみ'],
   capN: ['Capítulo {n}', 'Episode {n}', '第{n}話'],
   porConfirmar: ['Duración por confirmar', 'Running time to be confirmed', '上映時間未定'],
   duraSerie: ['{n} capítulos de ~{c} min, {t} en total', '{n} episodes of ~{c} min, {t} in total', '全{n}話（各約{c}分、合計{t}）'],

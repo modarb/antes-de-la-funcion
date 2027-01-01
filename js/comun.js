@@ -97,7 +97,10 @@ const originalDe = l => FRANQUICIAS.includes(l.id) ? '' : debajo(typeof ORIGINAL
 // Sin fecha se usa el año.
 const fechaDe = i => duracionDe(i).f || `${i.anio || 9999}-12-31`;
 // Lo necesario, más lo que ya se vio del resto de la franquicia: es lo que se comparte
-const paraCompartir = l => enOrden(l).filter(i => i.nivel !== 'extra' || estado.vistos[claveDe(l, i)]);
+const paraCompartir = l => enOrden(l).filter(i => soloNecesario(l) ? i.nivel === 'obligatorio' : i.nivel !== 'extra' || estado.vistos[claveDe(l, i)]);
+// El filtro se recuerda; en una lista sin obligatorios no aplica
+const hayFiltro = l => l.items.some(i => i.nivel === 'obligatorio') && l.items.some(i => i.nivel !== 'obligatorio');
+const soloNecesario = l => Boolean(estado.necesario) && hayFiltro(l);
 const enOrden = l => [...l.items].sort((a, b) => fechaDe(a).localeCompare(fechaDe(b)));
 
 // En cines, próximo estreno o plataformas, según el país elegido

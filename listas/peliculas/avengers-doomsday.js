@@ -183,7 +183,7 @@ registrar({
       "titulo": "Iron man - El hombre de hierro",
       "anio": 2008,
       "tipo": "Película",
-      "nivel": "recomendado",
+      "nivel": "obligatorio",
       "porque": "",
       "rama": "conectada"
     },
@@ -207,7 +207,7 @@ registrar({
       "titulo": "Thor",
       "anio": 2011,
       "tipo": "Película",
-      "nivel": "recomendado",
+      "nivel": "obligatorio",
       "porque": "",
       "rama": "conectada"
     },
@@ -231,7 +231,7 @@ registrar({
       "titulo": "Capitán América y el Soldado del Invierno",
       "anio": 2014,
       "tipo": "Película",
-      "nivel": "recomendado",
+      "nivel": "obligatorio",
       "porque": "",
       "rama": "conectada"
     },
@@ -247,7 +247,7 @@ registrar({
       "titulo": "Ant-Man: El hombre Hormiga",
       "anio": 2015,
       "tipo": "Película",
-      "nivel": "recomendado",
+      "nivel": "obligatorio",
       "porque": "",
       "rama": "conectada"
     },
@@ -279,7 +279,7 @@ registrar({
       "titulo": "Thor: Ragnarok",
       "anio": 2017,
       "tipo": "Película",
-      "nivel": "recomendado",
+      "nivel": "obligatorio",
       "porque": "",
       "rama": "conectada"
     },
@@ -287,7 +287,7 @@ registrar({
       "titulo": "Pantera Negra",
       "anio": 2018,
       "tipo": "Película",
-      "nivel": "recomendado",
+      "nivel": "obligatorio",
       "porque": "",
       "rama": "conectada"
     },
@@ -319,7 +319,7 @@ registrar({
       "titulo": "Black Widow",
       "anio": 2021,
       "tipo": "Película",
-      "nivel": "opcional",
+      "nivel": "obligatorio",
       "porque": "",
       "rama": "conectada"
     },
