@@ -70,7 +70,10 @@ def buscar(tipo, texto, anio):
     res = (pedir(f'search/{tipo}', query=texto, **{campo: anio}) if anio else {}).get('results') or pedir(f'search/{tipo}', query=texto)['results']
     # Primero el que se llama exactamente igual
     igual = [x for x in res if texto.lower() in (str(x.get('name') or x.get('title')).lower(), str(x.get('original_name') or x.get('original_title')).lower())]
-    return (igual or res or [None])[0]
+    candidatos = igual or res
+    # Dos con el mismo nombre (Halloween 1978 y 2018): gana el del año pedido
+    mismo = [x for x in candidatos if anio and str(x.get('release_date') or x.get('first_air_date') or '').startswith(str(anio))]
+    return (mismo or candidatos or [None])[0]
 
 # Un nombre como "Episodio 3" no dice nada: la página ya numera los capítulos
 GENERICO = re.compile(r'^(episodio|capítulo|episode|chapter)\s*\d+$|^第?\s*\d+\s*話$|^エピソード\s*\d+$', re.I)
@@ -98,6 +101,9 @@ def medir(item):
         a = None  # el año del item es el de la temporada
     if m:
         sufijo = (m[2], temporada if m[3] == 'final' else int(m[3]))
+    # Las listas generadas dicen con qué nombre y año está la serie en TMDB
+    if tipo == 'Serie' and m and m[1] in PISTAS:
+        texto, a = PISTAS[m[1]]
     texto, a = AJUSTES.get(texto, (texto, a))
     x = buscar('movie' if tipo == 'Película' else 'tv', texto, a)
     if not x:
@@ -169,10 +175,13 @@ def medir(item):
         datos['s'] = 'sigue'
     return item, datos, nombre
 
-items = {}
+items, PISTAS = {}, {}
 for ruta in sorted(glob.glob(str(RAIZ / 'listas' / '*' / '*.js'))):
     texto = pathlib.Path(ruta).read_text(encoding='utf-8')
-    for i in json.loads(texto[texto.index('(') + 1:texto.rindex(')')])['items']:
+    lista = json.loads(texto[texto.index('(') + 1:texto.rindex(')')])
+    for i in lista['items']:
+        if lista.get('buscar', [''])[0] == 'tv':
+            PISTAS[i['titulo'].split(', temporada')[0]] = tuple(lista['buscar'][1:])
         items[(i['titulo'], i['anio'], i['tipo'])] = 1
 
 duraciones = {}

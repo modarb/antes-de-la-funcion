@@ -82,7 +82,7 @@ for ruta in sorted(glob.glob(str(RAIZ / 'listas' / '*' / '*.js'))):
     d = json.loads(texto[texto.index('(') + 1:texto.rindex(')')])
     if '--nuevos' in sys.argv and d['id'] in imagenes:
         continue
-    tipo, consulta, anio = AJUSTES.get(d['id'], ('movie' if d['categoria'] == 'peliculas' else 'tv', d['titulo'], None))
+    tipo, consulta, anio = d.get('buscar') or AJUSTES.get(d['id'], ('movie' if d['categoria'] == 'peliculas' else 'tv', d['titulo'], None))
     hallados = buscar(tipo, consulta, anio)
     if not hallados:
         print(f"SIN IMAGEN  {d['id']}")

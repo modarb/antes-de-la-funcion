@@ -37,6 +37,8 @@ function limpiar(d) {
   const titulo = String(d.titulo || 'Mi lista');
   return {
     id: crearId(d.id || titulo), titulo,
+    // Con qué nombre está en TMDB, para buscar su imagen
+    ...(Array.isArray(d.buscar) && { buscar:d.buscar }),
     categoria: Object.hasOwn(CATEGORIAS, d.categoria) ? d.categoria : 'peliculas',
     tema: Object.hasOwn(AVATARES, d.tema) ? d.tema : 'cine',
     etiquetas: (Array.isArray(d.etiquetas) ? d.etiquetas : []).map(e => simple(e).replace(/\s+/g, '')).filter(Boolean).slice(0, 8),

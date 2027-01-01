@@ -206,3 +206,6 @@ select, input[type=number] { font:inherit; padding:10px; border-radius:8px; colo
 .panel p { margin:14px 0 0; }
 .panel label { display:block; margin-bottom:6px; }
 .panel .fila { margin-top:14px; }
+
+/* Con cientos de carteles, solo se dibujan (y descargan) los que se ven */
+.ficha { content-visibility:auto; contain-intrinsic-size:auto 560px; }
