@@ -229,6 +229,11 @@ async function eliminarLista(l) {
 }
 const puedeEliminar = l => esAdmin() && (Boolean(llave()) || !publicadas.some(p => p.id === l.id));
 
+// El anime toma sus géneros de AniList; lo demás, de TMDB
+const generosDe = l => [...new Set([...(typeof GENEROS_ANIME === 'object' && GENEROS_ANIME[l.id] || typeof GENEROS === 'object' && GENEROS[l.id] || []),
+  ...l.etiquetas.filter(e => GENEROS_NOMBRE[e] || TEMAS_NOMBRE[e])])];
+const nombreGenero = g => { const n = GENEROS_NOMBRE[g] || TEMAS_NOMBRE[g]; return n ? n[col] || n[0] : g; };
+
 // Botón para volver arriba
 const arriba = document.createElement('button');
 arriba.className = 'arriba';

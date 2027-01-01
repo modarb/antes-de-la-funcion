@@ -1,1 +1,1 @@
-Object.assign(CAPITULOS, {"Resident Evil: La tiniebla infinita, temporada 1|2021":[["","","",""],["","","",""],["","","",""]]});
+Object.assign(CAPITULOS, {"Resident Evil: La tiniebla infinita, temporada 1|2021":[["","","",""],["","","",""],["","","",""],["/1CJpsDtQd8bMq8UpJJwKFCSIuDS.jpg","/3PvVpA4VKqBhSihDkjAYEMJeXuq.jpg","/pQCZCk8QoS9qsZavz00gW4mLkj5.jpg","/5SMRWdZXrQyn5QqukXSy13z2AYi.jpg"]]});

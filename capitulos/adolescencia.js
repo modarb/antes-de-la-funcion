@@ -1,1 +1,1 @@
-Object.assign(CAPITULOS, {"Adolescencia, temporada 1|2025":[["","","",""],["","","",""],["","","",""]]});
+Object.assign(CAPITULOS, {"Adolescencia, temporada 1|2025":[["","","",""],["","","",""],["","","",""],["/5h4BocxrJG4UVfsX0cdI3QCUyoK.jpg","/uZ8QDoszwxM68WgPgjHfqTCZWZB.jpg","/tx6jUngouwZxnVQDmz34bw24IQN.jpg","/bVi6fXdsj2GXTJda563OfNJ1axQ.jpg"]]});

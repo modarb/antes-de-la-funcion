@@ -222,3 +222,13 @@ select, input[type=number] { font:inherit; padding:10px; border-radius:8px; colo
 .tira button:disabled { opacity:.35; cursor:default; }
 .tira svg { width:18px; height:18px; }
 .tira span { color:var(--suave); }
+
+/* Afiches y miniaturas dentro de una lista */
+img.poster, .poster.sinFoto { width:72px; aspect-ratio:2/3; flex:none; object-fit:cover; border-radius:8px; }
+img.mini, .mini.sinFoto { width:112px; aspect-ratio:16/9; flex:none; object-fit:cover; border-radius:6px; }
+.sinFoto { display:grid; place-items:center; background:rgba(255,255,255,.1); }
+#generosLista { margin:6px 0; }
+@media (max-width:520px) {
+  img.poster, .poster.sinFoto { width:56px; }
+  img.mini, .mini.sinFoto { width:84px; }
+}

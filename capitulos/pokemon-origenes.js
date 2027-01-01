@@ -1,1 +1,1 @@
-Object.assign(CAPITULOS, {"Pokemon Origenes, temporada 1|2013":[["","","",""],["File 1: Red","File 2: Cubone","File 3: Giovanni","File 4: Charizard"],["【レポート1】レッド","【レポート2】カラカラ","【レポート3】サカキ","【レポート4】リザードン"]]});
+Object.assign(CAPITULOS, {"Pokemon Origenes, temporada 1|2013":[["","","",""],["File 1: Red","File 2: Cubone","File 3: Giovanni","File 4: Charizard"],["【レポート1】レッド","【レポート2】カラカラ","【レポート3】サカキ","【レポート4】リザードン"],["/mciyX87b3V8zgGe4Kj2tfdDXaD9.jpg","/b1zRRZXlSQxHwWSpX1l1HX46Lyk.jpg","/qL9fG8PEBagFIUtnF858pUak0Yq.jpg","/o5Q5nA99mASdFasVngFkRRz0fmy.jpg"]]});

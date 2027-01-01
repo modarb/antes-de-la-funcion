@@ -84,6 +84,7 @@ def nombres_de_capitulos(serie_id, numeros, eps):
     for idioma in IDIOMAS:
         otros = {e['id']: e.get('name') for n in numeros for e in pedir(f'tv/{serie_id}/season/{n}', idioma)['episodes']}
         salida.append([limpio(otros.get(e['id'])) for e in eps])
+    salida.append([e.get('still_path') or '' for e in eps])  # miniatura de cada capítulo
     return salida
 
 def medir(item):
@@ -125,10 +126,10 @@ def medir(item):
         nombres = [f'{base}: {arco}' for base, arco in zip(nombres, arcos)]
 
     if titulo in FIJOS:
-        return item, dict(FIJOS[titulo], r=nota(x), n=nombres, o=de_origen), 'fijo'
+        return item, dict(FIJOS[titulo], r=nota(x), n=nombres, o=de_origen, i=x.get('poster_path') or ''), 'fijo'
     if tipo == 'Película':
         d = pedir(f"movie/{x['id']}")
-        datos = {'f': d.get('release_date') or '', 'min': d['runtime'] or 0, 'r': nota(d), 'n': nombres, 'o': de_origen}
+        datos = {'f': d.get('release_date') or '', 'min': d['runtime'] or 0, 'r': nota(d), 'n': nombres, 'o': de_origen, 'i': d.get('poster_path') or ''}
         if not d.get('release_date') or d['release_date'] > HOY:
             datos['s'] = 'proxima'
         datos['p'] = plataformas(pedir(f"movie/{x['id']}/watch/providers"))
@@ -160,6 +161,7 @@ def medir(item):
         general = nota(serie)
     datos = {'min': sum(e.get('runtime') or media for e in eps), 'caps': len(eps), 'r': general, 'n': nombres, 'o': de_origen}
     datos['f'] = min((e['air_date'] for e in eps if e.get('air_date')), default='')
+    datos['i'] = (temporada and not tramo and temporadas[0].get('poster_path')) or serie.get('poster_path') or ''
     datos['_ep'] = nombres_de_capitulos(x['id'], numeros, eps)
     datos['p'] = plataformas(pedir(f"tv/{x['id']}/watch/providers"))
     if validas:

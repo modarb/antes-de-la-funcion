@@ -1,1 +1,1 @@
-Object.assign(CAPITULOS, {"Tabú, temporada 1|2017":[["","","","","","","",""],["","","","","","","",""],["","","","","","","",""]]});
+Object.assign(CAPITULOS, {"Tabú, temporada 1|2017":[["","","","","","","",""],["","","","","","","",""],["","","","","","","",""],["/zaBJxAKsn0sWvebB2L5vj3O2PQJ.jpg","/nWZEZdsj0jVVjYFYwQgqk3I5LQk.jpg","/shprixBB1cpjgihMd2KnaSGQRBp.jpg","/lJVJpumwfL353KaHN6IDtY1EJsm.jpg","/mRtSWkSrmnVCt3ycjVcyTNlSQfO.jpg","/afXrirGQbS1191Nm4C04eiirO6B.jpg","/KkqoKUDWxKRtOHTZVss2ArqWO5.jpg","/qiRiUlw6s71KONNLtE8P326B2tK.jpg"]]});

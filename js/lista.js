@@ -38,6 +38,7 @@ function pintarAvance() {
   $('nombreLista').textContent = listaDe(lista);
   $('original').innerHTML = originalDe(lista);
   $('ficha').innerHTML = marcasDe(fichaDe(lista));
+  $('generosLista').innerHTML = generosDe(lista).map(g => `<b>${nombreGenero(g)}</b>`).join('');
   const nota = notaDe(lista);
   $('calificacion').textContent = nota ? `★ ${nota.valor} ${nota.etiqueta} TMDB` : '';
   $('detalle').textContent = !meta.length ? tr('nada')
@@ -75,6 +76,11 @@ function marcaEstado(i, d) {
   return `<b data-estado="${e}">${tr(e, { a:d.al, n:d.caps })}</b>`;
 }
 
+// Afiche o miniatura desde TMDB; se descarga solo al verse
+const foto = (ruta, ancho, clase) => ruta
+  ? `<img class="${clase}" src="https://image.tmdb.org/t/p/${ancho}${escapar(ruta)}" alt="" loading="lazy">`
+  : `<span class="${clase} sinFoto">🎬</span>`;
+
 // Árbol de capítulos de una temporada. Se dibuja solo al abrirlo
 function arbolDe(i, n, d, vistos) {
   const abierto = abiertos.has(String(n));
@@ -83,6 +89,7 @@ function arbolDe(i, n, d, vistos) {
   const hojas = !abierto ? '' : Array.from({ length:d.caps }, (_, c) => {
     const nombre = nombres[col]?.[c] || nombres[1]?.[c] || '';
     return `<li><label><input type="checkbox" data-n="${n}" data-ep="${c}" ${vistos.has(c) ? 'checked' : ''}>
+      ${foto(nombres[3]?.[c], 'w185', 'mini')}
       <span class="num">${c + 1}</span><span class="nombre">${escapar(nombre || tr('capN', { n:c + 1 }))}</span>
       ${d.e?.[c] ? `<span class="estrella">★ ${d.e[c]}</span>` : ''}</label></li>`;
   }).join('');
@@ -100,6 +107,7 @@ function filaDe(i, n, puesto) {
   const tipo = i.tipo || 'Película';
   return `<li><label>
       <input type="checkbox" data-n="${n}" ${estado.vistos[claveDe(lista, i)] ? 'checked' : ''}>
+      ${foto(d.i, 'w154', 'poster')}
       <span><strong><span class="puesto">${puesto}</span>${escapar(nombreDe(i))}</strong>
       <span class="marcas"><b data-nivel="${i.nivel}">${NIVELES[i.nivel]}</b><b>${lista.categoria === 'anime' ? `${ICONO_TIPO.anime} ${tr('anime')}: ` : ICONO_TIPO[tipo] || ''} ${tr(tipo)}</b>${vista === 'orden' ? `<b>${RAMAS[i.rama]}</b>` : ''}${marcaEstado(i, d)}</span>
       ${debajo(d.o, nombreDe(i).replace(/(, (temporada|parte)| Season| Part| シーズン| パート).*$/, ''))}

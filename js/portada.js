@@ -13,10 +13,6 @@ function pintarPaginas(total) {
     + numeros.map((n, k) => (k && n - numeros[k - 1] > 1 ? '<span>…</span>' : '') + boton(n, n, n === pagina ? 'aria-current="page"' : '')).join('')
     + boton(pagina + 1, FLECHA('M8 4l10 8-10 8z'), `aria-label="${tr('siguiente')}" ${pagina === total ? 'disabled' : ''}`);
 }
-// El anime toma sus géneros de AniList; lo demás, de TMDB
-const generosDe = l => [...new Set([...(typeof GENEROS_ANIME === 'object' && GENEROS_ANIME[l.id] || typeof GENEROS === 'object' && GENEROS[l.id] || []),
-  ...l.etiquetas.filter(e => GENEROS_NOMBRE[e] || TEMAS_NOMBRE[e])])];
-const nombreGenero = g => { const n = GENEROS_NOMBRE[g] || TEMAS_NOMBRE[g]; return n ? n[col] || n[0] : g; };
 
 function pintar() {
   const palabras = simple($('buscar').value).split(/\s+/).filter(Boolean);
