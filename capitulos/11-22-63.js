@@ -1,0 +1,1 @@
+Object.assign(CAPITULOS, {"11.22.63, temporada 1|2016":[["","","","","","","",""],["The Rabbit Hole","The Kill Floor","Other Voices, Other Rooms","The Eyes of Texas","The Truth","Happy Birthday, Lee Harvey Oswald","Soldier Boy","The Day in Question"],["","","","","","","",""]]});

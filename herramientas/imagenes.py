@@ -5,6 +5,7 @@ import os, glob, json, pathlib, sys, urllib.parse, urllib.request
 
 import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from concurrent.futures import ThreadPoolExecutor
 from paises import cines, plataformas
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
@@ -60,10 +61,21 @@ def buscar(tipo, texto, anio):
     with urllib.request.urlopen(url, timeout=30) as r:
         return [x for x in json.load(r)['results'] if x.get('backdrop_path') or x.get('poster_path')]
 
-imagenes, notas, nombres, originales, fichas = {}, {}, {}, {}, {}
+# Géneros de TMDB, con las claves que usa el filtro de la portada
+GENERO = {28:['accion'], 12:['aventura'], 16:['animacion'], 35:['comedia'], 80:['crimen'], 18:['drama'], 10751:['familia'], 14:['fantasia'],
+    27:['terror'], 10402:['musical'], 9648:['misterio'], 10749:['romance'], 878:['cienciaficcion'], 53:['suspenso'], 10762:['familia'],
+    10759:['accion', 'aventura'], 10765:['fantasia', 'cienciaficcion']}
+PALABRAS = {'shounen':'shonen', 'shonen':'shonen', 'seinen':'seinen', 'shoujo':'shojo', 'shojo':'shojo', 'josei':'josei', 'isekai':'isekai'}
+# TMDB no marca a muchos de los más conocidos
+PUBLICO = {
+    'shonen': 'attack-on-titan jujutsu-kaisen demon-slayer-castillo-infinito my-hero-academia naruto-boruto one-punch-man dragon-ball frieren chainsaw-man-reze death-note fullmetal-alchemist-brotherhood hunter-hunter bleach haikyu bluelock spy-family solo-leveling dr-stone the-promised-neverland mob-psycho-100 black-clover fairy-tail fire-force dan-da-dan yu-yu-hakusho slam-dunk kaiju-no-8 sakamoto-days inuyasha one-piece',
+    'seinen': 'tokyo-ghoul vinland-saga kaguya-sama-love-is-war oshi-no-ko cowboy-bebop evangelion',
+    'shojo': 'fruits-basket sailor-moon',
+}
+imagenes, notas, nombres, originales, fichas, generos = {}, {}, {}, {}, {}, {}
 if '--nuevos' in sys.argv and (RAIZ / 'listas' / 'imagenes.js').exists():
     for linea in (RAIZ / 'listas' / 'imagenes.js').read_text(encoding='utf-8').split('\nconst '):
-        for nombre, destino in (('IMAGENES', imagenes), ('NOTAS', notas), ('NOMBRES', nombres), ('ORIGINALES', originales), ('FICHAS', fichas)):
+        for nombre, destino in (('IMAGENES', imagenes), ('NOTAS', notas), ('NOMBRES', nombres), ('ORIGINALES', originales), ('FICHAS', fichas), ('GENEROS', generos)):
             if nombre + ' = ' in linea:
                 destino.update(json.loads(linea[linea.index('{'):linea.rindex('}') + 1]))
 
@@ -77,16 +89,16 @@ def latino(tipo, ident):
         alt = json.load(r)
     jp = [t for t in alt.get('titles') or alt.get('results') or [] if t['iso_3166_1'] == 'JP' and t['title'].isascii()]
     return ([t for t in jp if 'rom' in t.get('type', '').lower()] or jp or [{}])[0].get('title')
-for ruta in sorted(glob.glob(str(RAIZ / 'listas' / '*' / '*.js'))):
+def procesar(ruta):
     texto = pathlib.Path(ruta).read_text(encoding='utf-8')
     d = json.loads(texto[texto.index('(') + 1:texto.rindex(')')])
     if '--nuevos' in sys.argv and d['id'] in imagenes:
-        continue
+        return
     tipo, consulta, anio = d.get('buscar') or AJUSTES.get(d['id'], ('movie' if d['categoria'] == 'peliculas' else 'tv', d['titulo'], None))
     hallados = buscar(tipo, consulta, anio)
     if not hallados:
         print(f"SIN IMAGEN  {d['id']}")
-        continue
+        return
     x = hallados[0]
     foto = x.get('backdrop_path')
     imagenes[d['id']] = 'https://image.tmdb.org/t/p/' + ('w780' + foto if foto else 'w500' + x['poster_path'])
@@ -106,9 +118,19 @@ for ruta in sorted(glob.glob(str(RAIZ / 'listas' / '*' / '*.js'))):
     originales[d['id']] = origen
     fichas[d['id']] = {'p': plataformas(consultar(f"{tipo}/{x['id']}/watch/providers")),
                        'c': cines(consultar(f"movie/{x['id']}/release_dates")) if tipo == 'movie' else {}}
+    claves = [g for n in x.get('genre_ids', []) for g in GENERO.get(n, [])]
+    if d['categoria'] == 'anime':
+        k = consultar(f"{tipo}/{x['id']}/keywords")
+        claves += [PALABRAS[w['name'].lower()] for w in k.get('results') or k.get('keywords') or [] if w['name'].lower() in PALABRAS]
+        claves += [publico for publico, ids in PUBLICO.items() if d['id'] in ids.split()]
+    generos[d['id']] = list(dict.fromkeys(claves))
     fecha = x.get('release_date') or x.get('first_air_date') or ''
     print(f"{d['id']}  ->  {x.get('title') or x.get('name')} ({fecha[:4]})")
 
+# Varias a la vez: con cientos de listas, una por una tarda demasiado
+with ThreadPoolExecutor(8) as hilos:
+    list(hilos.map(procesar, sorted(glob.glob(str(RAIZ / 'listas' / '*' / '*.js')))))
+
 (RAIZ / 'listas' / 'imagenes.js').write_text(
-    '// Generado por herramientas/imagenes.py. Imágenes de TMDB.\nconst IMAGENES = ' + json.dumps(imagenes, indent=2) + ';\nconst NOTAS = ' + json.dumps(notas) + ';\nconst NOMBRES = ' + json.dumps(nombres, ensure_ascii=False) + ';\nconst ORIGINALES = ' + json.dumps(originales, ensure_ascii=False) + ';\nconst FICHAS = ' + json.dumps(fichas, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
+    '// Generado por herramientas/imagenes.py. Imágenes de TMDB.\nconst IMAGENES = ' + json.dumps(dict(sorted(imagenes.items())), indent=2) + ';\nconst NOTAS = ' + json.dumps(dict(sorted(notas.items()))) + ';\nconst NOMBRES = ' + json.dumps(dict(sorted(nombres.items())), ensure_ascii=False) + ';\nconst ORIGINALES = ' + json.dumps(dict(sorted(originales.items())), ensure_ascii=False) + ';\nconst FICHAS = ' + json.dumps(dict(sorted(fichas.items())), ensure_ascii=False, separators=(',', ':')) + ';\nconst GENEROS = ' + json.dumps(dict(sorted(generos.items())), separators=(',', ':')) + ';\n', encoding='utf-8')
 print(len(imagenes), 'imágenes')

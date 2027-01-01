@@ -1,0 +1,1 @@
+Object.assign(CAPITULOS, {"El Pingüino|2024":[["Tiempo Extra","Hombre interior","Bliss","Cent'anni","Bienvenida","Cumbre de Oro","⁨El Jefe","Algo Grave o Poca Cosa"],["After Hours","Inside Man","Bliss","Cent'anni","Homecoming","Gold Summit","Top Hat","A Great or Little Thing"],["ゴッサムの新たな夜明け","スパイ","ブリス","チェント･アンニ","帰郷","ゴールド･サミット","トップ･ハット","悪魔か救世主か"]]});

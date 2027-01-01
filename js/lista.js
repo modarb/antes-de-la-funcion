@@ -196,6 +196,8 @@ cargarCatalogo().then(() => {
   $('eliminar').hidden = !puedeEliminar(lista);
   $('eliminar').onclick = () => eliminarLista(lista).then(ok => ok && location.replace('../index.html'));
   pintar();
+  // Los nombres de capítulos de esta lista
+  cargarArchivo(`capitulos/${lista.id}.js`).then(pintarChecklist);
   $('editar').hidden = !(llave() && publicadas.some(l => l.id === lista.id));
   $('editar').href = 'crear.html#editar=' + lista.id;
 });

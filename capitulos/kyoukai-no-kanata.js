@@ -1,0 +1,1 @@
+Object.assign(CAPITULOS, {"Kyoukai no Kanata, temporada 1|2013":[["","","","","","","","","","","",""],["Carmine","Ultramarine","Moonlight Purple","Bitter Orange","Chartreuse Light","Shocking Pink","Color of Clouds","Calming Gold","Silver Bamboo","White World","Black World","Gray World"],["カーマイン","群青","ムーンライトパープル","橙","萌黄の灯","ショッキングピンク","曇色","凪黄金","銀竹","白の世界","黒の世界","灰色の世界"]]});

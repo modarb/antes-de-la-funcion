@@ -1,0 +1,1 @@
+Object.assign(CAPITULOS, {"The Pacific, temporada 1|2010":[["","","","","","","","","Okinawa",""],["Guadalcanal/Leckie","Basilone","Melbourne","Gloucester/Pavuvu/Banika","Peleliu Landing","Peleliu Airfield","Peleliu Hills","Iwo Jima","Okinawa","Home"],["ガダルカナル 前編","ガダルカナル 後編","メルボルン","グロスター岬／パヴヴ","ペリリュー 前編","ペリリュー 中編","ペリリュー 後編","硫黄島","沖縄","帰還"]]});

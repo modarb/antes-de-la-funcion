@@ -209,3 +209,16 @@ select, input[type=number] { font:inherit; padding:10px; border-radius:8px; colo
 
 /* Con cientos de carteles, solo se dibujan (y descargan) los que se ven */
 .ficha { content-visibility:auto; contain-intrinsic-size:auto 560px; }
+
+.generos { margin-top:10px; gap:6px; }
+.generos button { padding:5px 12px; font-size:.85rem; }
+/* Paginación: una tira de película con sus perforaciones */
+.tira { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; width:max-content; max-width:100%; margin:28px auto 0; padding:18px 14px; border-radius:10px; background-color:#0c0a0d;
+  background-image:repeating-linear-gradient(90deg, transparent 0 7px, var(--acento) 7px 15px, transparent 15px 22px), repeating-linear-gradient(90deg, transparent 0 7px, var(--acento) 7px 15px, transparent 15px 22px);
+  background-size:100% 6px; background-position:left 6px top 6px, left 6px bottom 6px; background-repeat:no-repeat; }
+.tira[hidden] { display:none; }
+.tira button { display:grid; place-items:center; min-width:46px; height:46px; padding:0 8px; font-weight:700; border-radius:6px; }
+.tira button[aria-current] { background:var(--acento); color:var(--tinta); }
+.tira button:disabled { opacity:.35; cursor:default; }
+.tira svg { width:18px; height:18px; }
+.tira span { color:var(--suave); }

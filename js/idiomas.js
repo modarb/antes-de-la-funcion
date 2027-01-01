@@ -100,6 +100,9 @@ const TEXTOS = {
   reporteNombre: ['Tu nombre (opcional)', 'Your name (optional)', 'お名前（任意）'],
   enviarReporte: ['Enviar reporte', 'Send report', '送信'],
   reporteEnviado: ['Gracias. Lo revisaremos.', 'Thanks. We will check it.', 'ありがとうございます。確認します。'],
+  anterior: ['Página anterior', 'Previous page', '前のページ'],
+  siguiente: ['Página siguiente', 'Next page', '次のページ'],
+  generos: ['Todos los géneros', 'All genres', 'すべてのジャンル'],
   capN: ['Capítulo {n}', 'Episode {n}', '第{n}話'],
   porConfirmar: ['Duración por confirmar', 'Running time to be confirmed', '上映時間未定'],
   duraSerie: ['{n} capítulos de ~{c} min, {t} en total', '{n} episodes of ~{c} min, {t} in total', '全{n}話（各約{c}分、合計{t}）'],
@@ -114,6 +117,15 @@ const TEXTOS = {
   horas: ['{h} h {m} min', '{h} h {m} min', '{h}時間{m}分']
 };
 const tr = (clave, datos = {}) => (TEXTOS[clave]?.[col] ?? clave).replace(/\{(\w+)\}/g, (_, k) => datos[k]);
+
+// Filtros por género; los últimos cinco son solo de anime
+const GENEROS_NOMBRE = {
+  accion:['Acción','Action','アクション'], aventura:['Aventura','Adventure','冒険'], comedia:['Comedia','Comedy','コメディ'], drama:['Drama','Drama','ドラマ'],
+  terror:['Terror','Horror','ホラー'], suspenso:['Suspenso','Thriller','スリラー'], misterio:['Misterio','Mystery','ミステリー'], crimen:['Crimen','Crime','犯罪'],
+  romance:['Romance','Romance','恋愛'], fantasia:['Fantasía','Fantasy','ファンタジー'], cienciaficcion:['Ciencia ficción','Sci-fi','SF'],
+  animacion:['Animación','Animation','アニメーション'], familia:['Familia','Family','ファミリー'], musical:['Musical','Musical','ミュージカル'],
+  shonen:['Shonen','Shonen','少年'], seinen:['Seinen','Seinen','青年'], shojo:['Shojo','Shojo','少女'], josei:['Josei','Josei','女性'], isekai:['Isekai','Isekai','異世界']
+};
 
 // Notas cortas de cada título
 const PORQUES = {

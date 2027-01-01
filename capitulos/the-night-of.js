@@ -1,0 +1,1 @@
+Object.assign(CAPITULOS, {"The Night Of, temporada 1|2016":[["","","","","","","",""],["Part 1: The Beach","Part 2: Subtle Beast","Part 3: A Dark Crate","Part 4: The Art of War","Part 5: The Season of the Witch","Part 6: Samson and Delilah","Part 7: Ordinary Death","Part 8: The Call of the Wild"],["","","","","","","",""]]});

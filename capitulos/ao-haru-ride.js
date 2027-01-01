@@ -1,0 +1,1 @@
+Object.assign(CAPITULOS, {"Ao Haru Ride, temporada 1|2014":[["","","","","","","","","","","",""],["Page. 1","Page. 2","Page. 3","Page. 4","Page. 5","Page. 6","Page. 7","Page. 8","Page. 9","Page. 10","Page. 11","Page. 12"],["PAGE.1","PAGE.2","PAGE.3","PAGE.4","PAGE.5","PAGE.6","PAGE.7","PAGE.8","PAGE.9","PAGE.10","PAGE.11","PAGE.12"]]});

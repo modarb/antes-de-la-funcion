@@ -1,0 +1,1 @@
+Object.assign(CAPITULOS, {"Chernobyl, temporada 1|2019":[["1:23:45","Por favor, mantengan la calma","Tierra, ábrete","La felicidad de la humanidad","Vichnaya Pamyat"],["1:23:45","Please Remain Calm","Open Wide, O Earth","The Happiness of All Mankind","Vichnaya Pamyat"],["１時２３分４５秒","現場検証","ＫＧＢ","掃討作戦","真実"]]});

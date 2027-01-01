@@ -1,0 +1,1 @@
+Object.assign(CAPITULOS, {"Veneno, temporada 1|2020":[["","","","","","","",""],["The Night We Crossed the Mississippi","A Trip Back in Time","Caress Me","The Curse of the Onassis","Cristina Through the Looking Glass","One of Ours","It Kinda Went That Way","Veneno’s Three Funerals"],["","","","","","","",""]]});

@@ -68,13 +68,18 @@ const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)
 const publicadas = [];
 function registrar(d) { publicadas.push(limpiar(d)); }
 // Carga los archivos de listas/ (funciona también con doble clic, sin servidor)
-function cargarCatalogo() {
-  return Promise.all(CATALOGO.map(ruta => new Promise(listo => {
-    const s = document.createElement('script');
-    // En internet, pide las listas de nuevo cada minuto para no mostrar una versión vieja
-    s.src = RAIZ + ruta + (location.protocol === 'file:' ? '' : '?v=' + Math.floor(Date.now() / 60000)); s.async = false; s.onload = s.onerror = listo;
-    document.head.append(s);
-  })));
+const cargarArchivo = ruta => new Promise(listo => {
+  const s = document.createElement('script');
+  // En internet, se pide de nuevo cada minuto para no mostrar una versión vieja
+  s.src = RAIZ + ruta + (location.protocol === 'file:' ? '' : '?v=' + Math.floor(Date.now() / 60000)); s.async = false;
+  s.onload = s.onerror = listo;
+  document.head.append(s);
+});
+// Las listas vienen juntas en todas.js. Una recién publicada se carga de su propio archivo
+async function cargarCatalogo() {
+  await cargarArchivo('listas/todas.js');
+  const paquete = typeof PAQUETE === 'object' ? PAQUETE : {};
+  await Promise.all(CATALOGO.map(ruta => paquete[ruta] ? registrar(paquete[ruta]) : cargarArchivo(ruta)));
 }
 const todas = () => [...publicadas, ...estado.propias.filter(p => !publicadas.some(l => l.id === p.id))];
 

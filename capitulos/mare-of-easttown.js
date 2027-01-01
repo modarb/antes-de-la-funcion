@@ -1,0 +1,1 @@
+Object.assign(CAPITULOS, {"Mare of Easttown, temporada 1|2021":[["La señorita Lady Hawk en persona","Padres","Introducir número dos","Pobre Sísifo","Ilusiones","El dolor debe ser la tormenta","Sacramento"],["Miss Lady Hawk Herself","Fathers","Enter Number Two","Poor Sisyphus","Illusions","Sore Must Be the Storm","Sacrament"],["","","","","","",""]]});

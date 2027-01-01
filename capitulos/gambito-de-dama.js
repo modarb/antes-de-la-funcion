@@ -1,0 +1,1 @@
+Object.assign(CAPITULOS, {"Gambito de dama, temporada 1|2020":[["Aperturas","Intercambios","Peones doblados","Medio juego","Ataque doble","Aplazamientos","Final"],["Openings","Exchanges","Doubled Pawns","Middle Game","Fork","Adjournment","End Game"],["オープニング","エクスチェンジ","ダブルポーン","ミドルゲーム","フォーク","中断","エンドゲーム"]]});

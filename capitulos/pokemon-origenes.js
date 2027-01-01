@@ -1,0 +1,1 @@
+Object.assign(CAPITULOS, {"Pokemon Origenes, temporada 1|2013":[["","","",""],["File 1: Red","File 2: Cubone","File 3: Giovanni","File 4: Charizard"],["【レポート1】レッド","【レポート2】カラカラ","【レポート3】サカキ","【レポート4】リザードン"]]});

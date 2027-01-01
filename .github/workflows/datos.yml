@@ -26,13 +26,14 @@ jobs:
         run: |
           python3 herramientas/duraciones.py $MODO
           python3 herramientas/imagenes.py $MODO
+          python3 herramientas/empaquetar.py
       - name: Guardar y publicar
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name github-actions
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add listas
+          git add -A listas capitulos
           git diff --cached --quiet && exit 0
           git commit -m "Actualizar datos de las listas"
           git pull --rebase

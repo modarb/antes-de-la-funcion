@@ -1,5 +1,19 @@
 """Dónde ver cada título y fechas de cine, para los países del selector."""
-import datetime
+import datetime, time, urllib.error, urllib.request
+
+_abrir = urllib.request.urlopen
+def _con_reintentos(*a, **k):
+    for intento in range(5):
+        try:
+            return _abrir(*a, **k)
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or intento == 4:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if intento == 4:
+                raise
+        time.sleep(2 ** intento)
+urllib.request.urlopen = _con_reintentos
 
 PAISES = ('PE', 'MX', 'AR', 'BO', 'CL', 'CO', 'EC', 'ES', 'US', 'JP')
 RECIENTE = (datetime.date.today() - datetime.timedelta(days=75)).isoformat()

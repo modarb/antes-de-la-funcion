@@ -1,0 +1,1 @@
+Object.assign(CAPITULOS, {"Dune: La profecía|2024":[["La Mano Oculta","Dos Lobas","La Hermandad Por Encima De Todo","Nacido Dos Veces","Verdad en la Sangre","El Enemigo De La Mano En Alto"],["The Hidden Hand","Two Wolves","Sisterhood Above All","Twice Born","In Blood, Truth","The High-Handed Enemy"],["隠された手","二頭の狼","すべては修道会のため","二度 生まれし者","血が語る真実","見えざる強敵"]]});

@@ -1,0 +1,1 @@
+Object.assign(CAPITULOS, {"Defending Jacob, temporada 1|2020":[["Piloto","Todo está bien","Piedras","Control de daños","Visitantes","Deseos","Trabajo","Después"],["Pilot","Everything Is Cool","Poker Faces","Damage Control","Visitors","Wishful Thinking","Job","After"],["少年の死","何もかも順調","ポーカーフェイス","ダメージコントロール","面会","希望的観測","ＪＯＢ","その後"]]});

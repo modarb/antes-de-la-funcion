@@ -1,0 +1,1 @@
+Object.assign(CAPITULOS, {"Firefly, temporada 1|2002":[["","","","","","","","","","",""],["The Train Job","Bushwhacked","Our Mrs. Reynolds","Jaynestown","Out of Gas","Shindig","Safe","Ariel","War Stories","Objects in Space","Serenity"],["","","","","","","","","","",""]]});

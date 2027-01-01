@@ -1,0 +1,1 @@
+Object.assign(CAPITULOS, {"The Act, temporada 1|2019":[["La Maison du Bon Rêve","Los dientes","Dos Lobeznos","Quédate dentro","Plan B","Un mundo ideal","Bonnie y Clyde","Libre"],["La Maison du Bon Rêve","Teeth","Two Wolverines","Stay Inside","Plan B","A Whole New World","Bonnie & Clyde","Free"],["","","","","","","",""]]});

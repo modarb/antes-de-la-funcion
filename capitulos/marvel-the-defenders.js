@@ -1,0 +1,1 @@
+Object.assign(CAPITULOS, {"Marvel - The Defenders, temporada 1|2017":[["","","","","","","",""],["The H Word","Mean Right Hook","Worst Behavior","Royal Dragon","Take Shelter","Ashes, Ashes","Fish in the Jailhouse","The Defenders"],["ヒーローはもうこりごり","強烈な右フック","私のすべて","晩餐","隠れ家","迫りくる死","自分の戦い","街の正義を託されて"]]});
