@@ -56,7 +56,8 @@ $('conectar').onclick = async () => {
     $('avisoLlave').textContent = e.message;
   }
 };
-$('salir').onclick = () => { localStorage.removeItem(LLAVE); pintarConexion(); };
+// Olvida la llave y la palabra: para volver a entrar hacen falta las dos
+$('salir').onclick = () => { localStorage.removeItem(LLAVE); estado.admin = ''; guardar(); location.replace('../index.html'); };
 pintarConexion();
 $('enlace').onclick = () => copiarEnlace(nueva, 'aviso');
 $('descargar').onclick = () => {

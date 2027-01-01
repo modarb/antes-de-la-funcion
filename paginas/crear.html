@@ -13,7 +13,7 @@
   <div class="volver"><a class="logo" href="../index.html"><img src="../imagenes/logo-web.png" alt="Antes de la función"></a></div>
   <a class="boton volver" href="../index.html">Volver a las listas</a>
   <h1 id="encabezado">Crear lista</h1>
-  <div id="creacion">
+  <div id="creacion" class="panel">
   <ol class="pasos">
     <li>
       <label for="titulo">¿Qué quiere ver?</label>
@@ -33,7 +33,7 @@
     <p id="instrucciones"></p>
   </section>
   </div>
-  <section id="edicion" hidden>
+  <section id="edicion" class="panel" hidden>
     <div class="fila"><label for="nombreLista">Nombre de la lista</label><input type="text" id="nombreLista" maxlength="80"></div>
     <ol class="editor" id="filas"></ol>
     <div class="fila"><button id="anadir">Añadir un título</button></div>
@@ -41,7 +41,7 @@
     <div class="fila"><button class="principal" id="guardarCambios">Guardar cambios</button><a class="boton" href="crear.html">Cancelar</a></div>
     <p id="avisoEdicion" role="status"></p>
   </section>
-  <section>
+  <section class="panel">
     <h2>Este aparato</h2>
     <div id="sinLlave">
       <label for="llave">Pega tu llave de GitHub para publicar y eliminar</label>
@@ -52,9 +52,9 @@
     <div id="conLlave" hidden>
       <p>Conectado: puedes publicar y eliminar.</p>
       <div class="fila"><button id="salir">Salir de este aparato</button></div>
-      <h2>Editar una lista</h2>
+      <h2 class="apartado">Editar una lista</h2>
       <div class="fila"><select id="cualEditar"><option value="">Elige una lista</option></select></div>
-      <h2>Cambiar la palabra secreta</h2>
+      <h2 class="apartado">Cambiar la palabra secreta</h2>
       <div class="fila"><input type="text" id="palabraNueva" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="8 letras o números, sin espacios"><button class="principal" id="cambiarPalabra">Cambiar</button></div>
       <p id="avisoPalabra" role="status"></p>
     </div>
