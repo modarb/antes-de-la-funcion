@@ -1,5 +1,5 @@
 // Portada: buscador, categorías y tarjetas
-let categoria = '', genero = '';
+let categoria = '', genero = '', subgenero = '';
 const POR_PAGINA = 50;
 let pagina = 1;
 const FLECHA = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`;
@@ -13,14 +13,16 @@ function pintarPaginas(total) {
     + numeros.map((n, k) => (k && n - numeros[k - 1] > 1 ? '<span>…</span>' : '') + boton(n, n, n === pagina ? 'aria-current="page"' : '')).join('')
     + boton(pagina + 1, FLECHA('M8 4l10 8-10 8z'), `aria-label="${tr('siguiente')}" ${pagina === total ? 'disabled' : ''}`);
 }
-const generosDe = l => [...new Set([...(typeof GENEROS === 'object' && GENEROS[l.id] || []), ...l.etiquetas.filter(e => GENEROS_NOMBRE[e])])];
-const nombreGenero = g => GENEROS_NOMBRE[g][col] || GENEROS_NOMBRE[g][0];
+// El anime toma sus géneros de AniList; lo demás, de TMDB
+const generosDe = l => [...new Set([...(typeof GENEROS_ANIME === 'object' && GENEROS_ANIME[l.id] || typeof GENEROS === 'object' && GENEROS[l.id] || []),
+  ...l.etiquetas.filter(e => GENEROS_NOMBRE[e] || TEMAS_NOMBRE[e])])];
+const nombreGenero = g => { const n = GENEROS_NOMBRE[g] || TEMAS_NOMBRE[g]; return n ? n[col] || n[0] : g; };
 
 function pintar() {
   const palabras = simple($('buscar').value).split(/\s+/).filter(Boolean);
   const visibles = todas().filter(l => {
     const texto = simple([...generosDe(l).map(nombreGenero), ...generosDe(l), l.titulo, listaDe(l), CATEGORIAS[l.categoria], ...l.etiquetas, ...l.etiquetas.map(etiquetaDe), ...l.items.flatMap(i => [i.titulo, nombreDe(i), duracionDe(i).o]), typeof ORIGINALES === 'object' ? ORIGINALES[l.id] : ''].join(' '));
-    return (!categoria || l.categoria === categoria) && (!genero || generosDe(l).includes(genero)) && palabras.every(p => texto.includes(p));
+    return (!categoria || l.categoria === categoria) && (!genero || generosDe(l).includes(genero)) && (!subgenero || generosDe(l).includes(subgenero)) && palabras.every(p => texto.includes(p));
   });
   visibles.sort((a, b) => listaDe(a).localeCompare(listaDe(b), IDIOMA));
   $('cuenta').textContent = tr(visibles.length === 1 ? 'cuentaUna' : 'cuenta', { n:visibles.length });
@@ -29,6 +31,12 @@ function pintar() {
   const presentes = new Set(todas().filter(l => !categoria || l.categoria === categoria).flatMap(generosDe));
   $('generos').innerHTML = [['', tr('generos')], ...Object.keys(GENEROS_NOMBRE).filter(g => presentes.has(g)).map(g => [g, nombreGenero(g)])].map(([id, nombre]) =>
     `<button data-genero="${id}" aria-pressed="${id === genero}">${nombre}</button>`).join('');
+  // Cuántas listas tiene cada tema dentro de lo elegido
+  const cuantas = {};
+  todas().filter(l => !categoria || l.categoria === categoria).forEach(l => generosDe(l).forEach(g => cuantas[g] = (cuantas[g] || 0) + 1));
+  $('subgeneros').innerHTML = `<option value="">${tr('temas')}</option>` + Object.keys(TEMAS_NOMBRE).filter(g => cuantas[g])
+    .sort((a, b) => nombreGenero(a).localeCompare(nombreGenero(b), IDIOMA))
+    .map(g => `<option value="${g}" ${g === subgenero ? 'selected' : ''}>${nombreGenero(g)} (${cuantas[g]})</option>`).join('');
   const paginas = Math.max(1, Math.ceil(visibles.length / POR_PAGINA));
   pagina = Math.min(pagina, paginas);
   pintarPaginas(paginas);
@@ -62,13 +70,14 @@ $('paginas').onclick = e => {
   pintar();
   $('cuenta').scrollIntoView({ behavior:'smooth' });
 };
+$('subgeneros').onchange = e => { subgenero = e.target.value; filtrar(); };
 $('generos').onclick = e => {
   const b = e.target.closest('[data-genero]');
   if (b) { genero = b.dataset.genero; filtrar(); }
 };
 $('categorias').onclick = e => {
   const b = e.target.closest('[data-categoria]');
-  if (b) { categoria = b.dataset.categoria; genero = ''; filtrar(); }
+  if (b) { categoria = b.dataset.categoria; genero = subgenero = ''; filtrar(); }
 };
 $('galeria').onclick = e => {
   const b = e.target.closest('button');

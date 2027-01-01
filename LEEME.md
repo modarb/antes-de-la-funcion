@@ -19,7 +19,7 @@ Doble clic en `actualizar-pc.bat` (o `git pull`): el sitio puede tener cambios h
 Guarda `imagenes/<categoria>/<id>.jpg` (o `.webp`). Reemplaza a la ilustración.
 
 ## Datos de TMDB
-`.github/workflows/datos.yml` busca imagen, duración y capítulos de cada lista nueva, y cada lunes actualiza cines, plataformas y calificaciones (plataformas: JustWatch). Usa el secreto `TMDB_KEY` del repositorio. Los avatares son Fluent Emoji de Microsoft (licencia MIT).
+`.github/workflows/datos.yml` busca imagen, duración y capítulos de cada lista nueva, y cada lunes actualiza cines, plataformas y calificaciones (plataformas: JustWatch). Los géneros de anime salen de AniList. Usa el secreto `TMDB_KEY` del repositorio. Los avatares son Fluent Emoji de Microsoft (licencia MIT).
 
 ## Idiomas
 Los textos están en `js/idiomas.js`. Disponibles: español, inglés y japonés.

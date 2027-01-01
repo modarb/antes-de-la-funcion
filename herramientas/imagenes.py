@@ -63,9 +63,16 @@ def buscar(tipo, texto, anio):
 
 # Géneros de TMDB, con las claves que usa el filtro de la portada
 GENERO = {28:['accion'], 12:['aventura'], 16:['animacion'], 35:['comedia'], 80:['crimen'], 18:['drama'], 10751:['familia'], 14:['fantasia'],
-    27:['terror'], 10402:['musical'], 9648:['misterio'], 10749:['romance'], 878:['cienciaficcion'], 53:['suspenso'], 10762:['familia'],
+    27:['terror'], 36:['historia'], 37:['western'], 10752:['guerra'], 10768:['guerra'], 10402:['musical'], 9648:['misterio'], 10749:['romance'], 878:['cienciaficcion'], 53:['suspenso'], 10762:['familia'],
     10759:['accion', 'aventura'], 10765:['fantasia', 'cienciaficcion']}
 PALABRAS = {'shounen':'shonen', 'shonen':'shonen', 'seinen':'seinen', 'shoujo':'shojo', 'shojo':'shojo', 'josei':'josei', 'isekai':'isekai'}
+# Subgéneros: palabra clave de TMDB -> filtro
+SUBGENEROS = {'superhero':'superheroes', 'zombie':'zombis', 'vampire':'vampiros', 'spy':'espias', 'espionage':'espias', 'martial arts':'artesmarciales',
+    'sports':'deportes', 'biography':'biografia', 'based on true story':'hechosreales', 'romcom':'comediaromantica', 'romantic comedy':'comediaromantica',
+    'slasher':'slasher', 'supernatural':'sobrenatural', 'psychological thriller':'psicologico', 'dystopia':'apocalipsis', 'post-apocalyptic future':'apocalipsis',
+    'time travel':'tiempo', 'space':'espacio', 'space opera':'espacio', 'magic':'magia', 'high school':'escolar', 'police':'policial', 'detective':'policial',
+    'courtroom':'abogados', 'lawyer':'abogados', 'hospital':'medicos', 'doctor':'medicos', 'sitcom':'sitcom', 'mafia':'mafia', 'gangster':'mafia',
+    'pirate':'piratas', 'monster':'monstruos', 'robot':'robots', 'christmas':'navidad', 'survival':'supervivencia', 'serial killer':'asesinos', 'heist':'atracos'}
 # TMDB no marca a muchos de los más conocidos
 PUBLICO = {
     'shonen': 'attack-on-titan jujutsu-kaisen demon-slayer-castillo-infinito my-hero-academia naruto-boruto one-punch-man dragon-ball frieren chainsaw-man-reze death-note fullmetal-alchemist-brotherhood hunter-hunter bleach haikyu bluelock spy-family solo-leveling dr-stone the-promised-neverland mob-psycho-100 black-clover fairy-tail fire-force dan-da-dan yu-yu-hakusho slam-dunk kaiju-no-8 sakamoto-days inuyasha one-piece',
@@ -119,6 +126,9 @@ def procesar(ruta):
     fichas[d['id']] = {'p': plataformas(consultar(f"{tipo}/{x['id']}/watch/providers")),
                        'c': cines(consultar(f"movie/{x['id']}/release_dates")) if tipo == 'movie' else {}}
     claves = [g for n in x.get('genre_ids', []) for g in GENERO.get(n, [])]
+    if d['categoria'] != 'anime':
+        k = consultar(f"{tipo}/{x['id']}/keywords")
+        claves += [SUBGENEROS[w['name'].lower()] for w in k.get('results') or k.get('keywords') or [] if w['name'].lower() in SUBGENEROS]
     if d['categoria'] == 'anime':
         k = consultar(f"{tipo}/{x['id']}/keywords")
         claves += [PALABRAS[w['name'].lower()] for w in k.get('results') or k.get('keywords') or [] if w['name'].lower() in PALABRAS]

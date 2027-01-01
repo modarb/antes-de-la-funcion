@@ -26,6 +26,7 @@ jobs:
         run: |
           python3 herramientas/duraciones.py $MODO
           python3 herramientas/imagenes.py $MODO
+          python3 herramientas/anime.py $MODO
           python3 herramientas/empaquetar.py
       - name: Guardar y publicar
         env:
