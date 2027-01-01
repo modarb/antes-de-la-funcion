@@ -40,7 +40,7 @@ function limpiar(d) {
     categoria: Object.hasOwn(CATEGORIAS, d.categoria) ? d.categoria : 'peliculas',
     tema: Object.hasOwn(AVATARES, d.tema) ? d.tema : 'cine',
     etiquetas: (Array.isArray(d.etiquetas) ? d.etiquetas : []).map(e => simple(e).replace(/\s+/g, '')).filter(Boolean).slice(0, 8),
-    items: d.items.filter(i => i && i.titulo).slice(0, 60).map(i => ({
+    items: d.items.filter(i => i && i.titulo).slice(0, 100).map(i => ({
       titulo:String(i.titulo), anio:Number(i.anio) || '', tipo:['Película','Serie'].includes(i.tipo) ? i.tipo : '',
       nivel:Object.hasOwn(NIVELES, i.nivel) ? i.nivel : 'recomendado', porque:String(i.porque || ''),
       estado:['proxima','emision','sigue','terminada'].includes(i.estado) ? i.estado : '',
@@ -180,12 +180,16 @@ async function github(ruta, datos, method = datos ? 'POST' : 'GET') {
     : r.status === 422 ? 'El sitio cambió mientras guardabas. Inténtalo otra vez.' : 'GitHub respondió ' + r.status);
   return r.json();
 }
+// El contenido más reciente, sin esperar a que el sitio se actualice
+async function leerDeGitHub(ruta, ref = 'main') {
+  const { content } = await github(`contents/${ruta}?ref=${ref}`);
+  return new TextDecoder().decode(Uint8Array.from(atob(content.replace(/\s/g, '')), c => c.charCodeAt(0)));
+}
 // Un solo cambio con todos los archivos. "cambiar" recibe el catálogo actual y devuelve [ruta, contenido]
 async function guardarEnGitHub(message, cambiar) {
   const base = (await github('git/ref/heads/main')).object.sha;
   const { tree } = await github('git/commits/' + base);
-  const { content } = await github('contents/listas/catalogo.js?ref=' + base);
-  const catalogo = new TextDecoder().decode(Uint8Array.from(atob(content.replace(/\s/g, '')), c => c.charCodeAt(0)));
+  const catalogo = await leerDeGitHub('listas/catalogo.js', base);
   const arbol = await github('git/trees', { base_tree:tree.sha, tree:cambiar(catalogo).map(([path, texto]) =>
     ({ path, mode:'100644', type:'blob', ...(texto === null ? { sha:null } : { content:texto }) })) });
   const nuevo = await github('git/commits', { message, tree:arbol.sha, parents:[base] });

@@ -25,6 +25,14 @@ registrar({
       "nivel": "obligatorio",
       "porque": "",
       "rama": "principal"
+    },
+    {
+      "titulo": "Neon Genesis Evangelion: Death & Rebirth",
+      "anio": 1997,
+      "tipo": "Película",
+      "nivel": "extra",
+      "porque": "",
+      "rama": "secuela"
     }
   ]
 });

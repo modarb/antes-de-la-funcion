@@ -25,6 +25,22 @@ registrar({
       "nivel": "obligatorio",
       "porque": "",
       "rama": "principal"
+    },
+    {
+      "titulo": "Avatar 4",
+      "anio": 2029,
+      "tipo": "Película",
+      "nivel": "extra",
+      "porque": "",
+      "rama": "secuela"
+    },
+    {
+      "titulo": "Avatar 5",
+      "anio": 2031,
+      "tipo": "Película",
+      "nivel": "extra",
+      "porque": "",
+      "rama": "secuela"
     }
   ]
 });

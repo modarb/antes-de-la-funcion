@@ -97,6 +97,14 @@ registrar({
       "nivel": "opcional",
       "porque": "Spin-off.",
       "rama": "spinoff"
+    },
+    {
+      "titulo": "Fast Forever",
+      "anio": 2028,
+      "tipo": "Película",
+      "nivel": "extra",
+      "porque": "",
+      "rama": "secuela"
     }
   ]
 });

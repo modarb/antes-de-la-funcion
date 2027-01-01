@@ -57,6 +57,14 @@ registrar({
       "nivel": "opcional",
       "porque": "Precuela.",
       "rama": "spinoff"
+    },
+    {
+      "titulo": "Minions & Monstruos",
+      "anio": 2026,
+      "tipo": "Película",
+      "nivel": "extra",
+      "porque": "",
+      "rama": "secuela"
     }
   ]
 });

@@ -190,3 +190,11 @@ details summary .pct { min-width:3.2em; text-align:right; color:var(--acento); }
 .arbol input:checked ~ .nombre { text-decoration:line-through; opacity:.65; }
 .arbol { scrollbar-width:thin; scrollbar-color:var(--acento) transparent; }
 .rama[data-rama=extra] { border-left-color:#94a3b8; border-left-style:dashed; }
+
+/* Editor de listas */
+select, input[type=number] { font:inherit; padding:10px; border-radius:8px; color:var(--texto); background:var(--fondo); border:1px solid rgba(255,255,255,.22); }
+.editor { padding-left:1.6em; }
+.editor li { margin-bottom:16px; display:flex; flex-wrap:wrap; gap:8px; }
+.editor input[type=text] { flex:1 1 100%; }
+.editor input[type=number] { width:6.5em; }
+#avisoPalabra { overflow-wrap:anywhere; }

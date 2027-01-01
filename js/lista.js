@@ -196,4 +196,26 @@ cargarCatalogo().then(() => {
   $('eliminar').hidden = !puedeEliminar(lista);
   $('eliminar').onclick = () => eliminarLista(lista).then(ok => ok && location.replace('../index.html'));
   pintar();
+  $('editar').hidden = !(llave() && publicadas.some(l => l.id === lista.id));
+  $('editar').href = 'crear.html#editar=' + lista.id;
 });
+
+// El reporte llega a las respuestas del mismo formulario de los pedidos, marcado como ERROR
+$('reportar').onclick = () => $('reporte').showModal();
+$('cerrarReporte').onclick = () => $('reporte').close();
+$('formReporte').onsubmit = async e => {
+  e.preventDefault();
+  const datos = new URLSearchParams({
+    [CAMPOS.titulo]:`ERROR en ${lista.titulo}: ${$('reporteQue').value.trim()}`,
+    [CAMPOS.nombre]:$('reporteNombre').value.trim() || '-',
+    [CAMPOS.contacto]:'-'
+  });
+  $('enviarReporte').disabled = true;
+  try {
+    await fetch(FORMULARIO, { method:'POST', mode:'no-cors', body:datos });
+    e.target.reset();
+    $('reporte').close();
+    $('avisoReporte').textContent = tr('reporteEnviado');
+  } catch (err) { alert(tr('pedidoFallo')); }
+  $('enviarReporte').disabled = false;
+};

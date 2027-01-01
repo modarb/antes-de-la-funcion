@@ -33,6 +33,22 @@ registrar({
       "nivel": "obligatorio",
       "porque": "",
       "rama": "principal"
+    },
+    {
+      "titulo": "JUJUTSU KAISEN: El tesoro escondido / El tesoro perdido - La película",
+      "anio": 2025,
+      "tipo": "Película",
+      "nivel": "extra",
+      "porque": "",
+      "rama": "secuela"
+    },
+    {
+      "titulo": "JUJUTSU KAISEN: Ejecución",
+      "anio": 2025,
+      "tipo": "Película",
+      "nivel": "extra",
+      "porque": "",
+      "rama": "secuela"
     }
   ]
 });

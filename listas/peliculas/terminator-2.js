@@ -25,6 +25,38 @@ registrar({
       "nivel": "obligatorio",
       "porque": "",
       "rama": "principal"
+    },
+    {
+      "titulo": "Terminator 3: La rebelión de las máquinas",
+      "anio": 2003,
+      "tipo": "Película",
+      "nivel": "extra",
+      "porque": "",
+      "rama": "secuela"
+    },
+    {
+      "titulo": "Terminator: Salvación",
+      "anio": 2009,
+      "tipo": "Película",
+      "nivel": "extra",
+      "porque": "",
+      "rama": "secuela"
+    },
+    {
+      "titulo": "Terminator: Génesis",
+      "anio": 2015,
+      "tipo": "Película",
+      "nivel": "extra",
+      "porque": "",
+      "rama": "secuela"
+    },
+    {
+      "titulo": "Terminator: Destino oculto",
+      "anio": 2019,
+      "tipo": "Película",
+      "nivel": "extra",
+      "porque": "",
+      "rama": "secuela"
     }
   ]
 });

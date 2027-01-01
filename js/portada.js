@@ -24,7 +24,7 @@ function pintar() {
         <div class="conPct"><div class="medidor"><i style="width:${pct}%"></i></div><b>${pct}%</b></div>
         <div class="chips etiquetas">${l.etiquetas.map(e => `<button data-etiqueta="${escapar(e)}">#${escapar(etiquetaDe(e))}</button>`).join('')}</div>
         <button class="yaVista" data-final="${l.id}" aria-pressed="${Boolean(estado.final[l.id])}">🎬 ${tr(estado.final[l.id] ? 'vista' : 'sinVer')}</button>
-        <div class="fila"><a class="boton principal" href="${rutaDe(l)}">${tr('abrir')}</a><button data-copiar="${l.id}">${tr('copiar')}</button>${puedeEliminar(l) ? `<button data-eliminar="${l.id}">${tr('eliminar')}</button>` : ''}</div>
+        <div class="fila"><a class="boton principal" href="${rutaDe(l)}">${tr('abrir')}</a><button data-copiar="${l.id}">${tr('copiar')}</button>${llave() && publicadas.some(p => p.id === l.id) ? `<a class="boton" href="paginas/crear.html#editar=${l.id}">Editar</a>` : ''}${puedeEliminar(l) ? `<button data-eliminar="${l.id}">${tr('eliminar')}</button>` : ''}</div>
       </div>
     </article>`;
   }).join('');

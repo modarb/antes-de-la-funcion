@@ -12,8 +12,8 @@
 En el sitio publicado, entra una vez en `index.html#tu-palabra`, abre **Crear lista** y conecta el aparato con tu llave de GitHub.
 Desde ahí, **Publicar** y **Eliminar** cambian el sitio para todos en unos minutos. Una lista eliminada se recupera desde el historial de GitHub.
 
-## Antes de editar archivos en tu PC
-Ejecuta `git pull`: el sitio puede tener cambios hechos desde otro aparato.
+## Traer los cambios a tu PC
+Doble clic en `actualizar-pc.bat` (o `git pull`): el sitio puede tener cambios hechos desde otro aparato.
 
 ## Cambiar una imagen
 Guarda `imagenes/<categoria>/<id>.jpg` (o `.webp`). Reemplaza a la ilustración.

@@ -81,6 +81,30 @@ registrar({
       "nivel": "obligatorio",
       "porque": "",
       "rama": "principal"
+    },
+    {
+      "titulo": "Karate Kid 4: La nueva aventura",
+      "anio": 1994,
+      "tipo": "Película",
+      "nivel": "opcional",
+      "porque": "",
+      "rama": "conectada"
+    },
+    {
+      "titulo": "Karate Kid: Leyendas",
+      "anio": 2025,
+      "tipo": "Película",
+      "nivel": "extra",
+      "porque": "",
+      "rama": "secuela"
+    },
+    {
+      "titulo": "Karate Kid",
+      "anio": 2010,
+      "tipo": "Película",
+      "nivel": "opcional",
+      "porque": "",
+      "rama": "conectada"
     }
   ]
 });

@@ -18,6 +18,14 @@ registrar({
       "porque": "Presenta a Eggsy, la agencia Kingsman y los vínculos clave que continúan en la secuela.",
       "estado": "terminada",
       "rama": "principal"
+    },
+    {
+      "titulo": "The King's Man: El Origen",
+      "anio": 2021,
+      "tipo": "Película",
+      "nivel": "extra",
+      "porque": "",
+      "rama": "secuela"
     }
   ]
 });

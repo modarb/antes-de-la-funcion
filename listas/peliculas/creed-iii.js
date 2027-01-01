@@ -45,6 +45,38 @@ registrar({
       "porque": "Consolida la vida familiar y profesional de Adonis antes del conflicto de la tercera entrega.",
       "estado": "terminada",
       "rama": "principal"
+    },
+    {
+      "titulo": "Rocky Balboa",
+      "anio": 2006,
+      "tipo": "Película",
+      "nivel": "opcional",
+      "porque": "",
+      "rama": "conectada"
+    },
+    {
+      "titulo": "Rocky II",
+      "anio": 1979,
+      "tipo": "Película",
+      "nivel": "opcional",
+      "porque": "",
+      "rama": "conectada"
+    },
+    {
+      "titulo": "Rocky III",
+      "anio": 1982,
+      "tipo": "Película",
+      "nivel": "opcional",
+      "porque": "",
+      "rama": "conectada"
+    },
+    {
+      "titulo": "Rocky V",
+      "anio": 1990,
+      "tipo": "Película",
+      "nivel": "opcional",
+      "porque": "",
+      "rama": "conectada"
     }
   ]
 });

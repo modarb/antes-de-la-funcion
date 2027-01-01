@@ -39,6 +39,7 @@
       <div class="fila">
         <button class="principal" id="verTarjeta" data-t="verImagen">Ver mi tarjeta</button>
         <a class="boton" id="whatsapp" target="_blank" rel="noopener" data-t="enviar">Enviar avance por WhatsApp</a>
+        <a class="boton" id="editar" hidden>Editar</a>
         <button id="eliminar" data-t="eliminar" hidden>Eliminar</button>
         <button id="copiarEnlace" data-t="copiarLista">Copiar enlace de la lista</button>
       </div>
@@ -47,6 +48,8 @@
     <section>
       <h2 data-t="checklist">Checklist</h2>
       <p data-t="errores">La lista puede tener errores. Si ves uno, avísanos.</p>
+      <div class="fila"><button id="reportar" data-t="reportar">Reportar un error</button></div>
+      <p id="avisoReporte" role="status"></p>
       <p data-t="avisoPais">Las plataformas dependen del país.</p>
       <div class="chips" id="vistas"></div>
       <div id="checklist"></div>
@@ -72,6 +75,17 @@
       <button id="cerrarTarjeta" data-t="cerrar">Cerrar</button>
     </div>
     <p id="avisoImagen" role="status"></p>
+  </dialog>
+  <dialog id="reporte" aria-labelledby="reporteTitulo">
+    <h2 id="reporteTitulo" data-t="reportar">Reportar un error</h2>
+    <form id="formReporte">
+      <div class="fila"><textarea id="reporteQue" required maxlength="400" data-t-campo="reporteQue"></textarea></div>
+      <div class="fila"><input type="text" id="reporteNombre" maxlength="40" data-t-campo="reporteNombre"></div>
+      <div class="fila">
+        <button class="principal" id="enviarReporte" data-t="enviarReporte">Enviar</button>
+        <button type="button" id="cerrarReporte" data-t="cerrar">Cerrar</button>
+      </div>
+    </form>
   </dialog>
 </main>
 <script src="../js/config.js"></script>
